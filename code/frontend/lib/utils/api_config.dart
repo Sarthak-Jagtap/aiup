@@ -1,4 +1,19 @@
+import 'package:flutter/foundation.dart';
+
 class ApiConfig {
-  static const baseUrl = "http://10.0.2.2:8000"; // Local Android emulator URL [cite: 104]
-  // static const baseUrl = "https://your-api.onrender.com"; // Change this for production [cite: 106]
+  static const bool isProduction = false;
+
+  static String get baseUrl {
+    if (isProduction) {
+      return "https://your-api.onrender.com";
+    }
+    if (kIsWeb) {
+      return "http://127.0.0.1:8000";
+    }
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      return "http://10.0.2.2:8000"; // emulator
+    }
+    // Default fallback for real device on same network
+    return "http://10.214.228.120:8000"; 
+  }
 }
