@@ -1,0 +1,15 @@
+# Python
+venv/
+.venv/
+env/
+
+# Your backend venv
+code/backend/venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Flutter
+build/
+.dart_tool/
