@@ -4,7 +4,7 @@ import '../../services/api_service.dart';
 import '../../models/case_model.dart';
 import '../../widgets/custom_loader.dart';
 import '../case_form/case_form_screen.dart';
-import '../result/result_screen.dart';
+import '../case_details/case_details_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({Key? key}) : super(key: key);
@@ -80,25 +80,26 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Widget _buildCaseCard(CaseModel caseModel, BuildContext context) {
     Color statusColor = Colors.grey;
-    if (caseModel.status.contains("Approve")) statusColor = Colors.green;
-    if (caseModel.status.contains("Reject")) statusColor = Colors.red;
-    if (caseModel.status.contains("Analyzed")) statusColor = Colors.blue;
+    if (caseModel.status.contains("Overridden")) statusColor = Colors.purple;
+    else if (caseModel.status.contains("Analyzed")) statusColor = Colors.blue;
+    else if (caseModel.status.contains("Pending")) statusColor = Colors.orange;
+
+    String applicantName = caseModel.profileDetails?.fullName ?? "Unknown Applicant";
+    String locationText = caseModel.location ?? "No location";
+    String propValue = caseModel.propertyValue != null ? caseModel.propertyValue.toString() : "N/A";
 
     return Card(
+      elevation: 4,
+      shadowColor: Colors.black12,
       margin: const EdgeInsets.only(bottom: 16),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: () {
-          if (caseModel.analysis != null) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => ResultScreen(caseModel: caseModel)),
-            );
-          } else {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Case not analyzed yet. Wait or analyze it manually.')),
-            );
-          }
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => CaseDetailsScreen(caseId: caseModel.id)),
+          );
         },
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -109,31 +110,89 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    caseModel.name,
+                    applicantName,
                     style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: statusColor.withOpacity(0.2),
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                      caseModel.status,
-                      style: TextStyle(color: statusColor, fontWeight: FontWeight.bold, fontSize: 12),
-                    ),
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: statusColor.withOpacity(0.2),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: Text(
+                          caseModel.status,
+                          style: TextStyle(color: statusColor, fontWeight: FontWeight.bold, fontSize: 12),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      IconButton(
+                        icon: const Icon(Icons.delete_outline, color: Colors.redAccent, size: 20),
+                        tooltip: "Delete Case",
+                        onPressed: () {
+                          showDialog(
+                            context: context,
+                            builder: (ctx) => AlertDialog(
+                              title: const Text("Delete Case"),
+                              content: const Text("Are you sure you want to permanently delete this case?"),
+                              actions: [
+                                TextButton(onPressed: () => Navigator.pop(ctx), child: const Text("Cancel")),
+                                TextButton(
+                                  onPressed: () {
+                                    Provider.of<ApiService>(context, listen: false).deleteCase(caseModel.id);
+                                    Navigator.pop(ctx);
+                                  },
+                                  child: const Text("Delete", style: TextStyle(color: Colors.redAccent)),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
+              Text(
+                "Case #${caseModel.id.substring(0, 8)}",
+                style: const TextStyle(color: Colors.grey, fontSize: 12),
+              ),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   const Icon(Icons.location_on, size: 16, color: Colors.grey),
                   const SizedBox(width: 4),
-                  Text(caseModel.location, style: const TextStyle(color: Colors.grey)),
+                  Text(locationText, style: const TextStyle(color: Colors.grey)),
                   const SizedBox(width: 16),
                   const Icon(Icons.currency_rupee, size: 16, color: Colors.grey),
-                  Text(caseModel.propertyValue.toString(), style: const TextStyle(color: Colors.grey)),
+                  Text(propValue, style: const TextStyle(color: Colors.grey)),
+                ],
+              ),
+              const SizedBox(height: 16),
+              // Progress Bar
+              Row(
+                children: [
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: LinearProgressIndicator(
+                        value: caseModel.progressPercent / 100,
+                        backgroundColor: Colors.grey.shade200,
+                        color: Theme.of(context).colorScheme.primary,
+                        minHeight: 8,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    "${caseModel.progressPercent}%",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  )
                 ],
               ),
             ],

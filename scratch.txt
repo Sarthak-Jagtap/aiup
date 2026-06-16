@@ -1,0 +1,368 @@
+Smart Underwriting System using Predictive AI and Document Intelligence for Property Insurance
+A Project Presentation for the Partial fulfillment of the requirement of Degree of  Bachelor in Artificial Intelligence and Data Science
+Project
+ Group Member Details
+Sr. No
+Exam Seat No
+Name of Student
+1
+B400241107
+Sneha Salunke
+2
+B400240962
+Devyani Deshpande
+3
+B400241088
+Sarthak Jagtap
+4
+B400241125
+Vandana Priya
+            Project Guide Name 
+             Vanita 
+Kshirsagar
+DR. D. Y. PATIL INSTITUTE OF TECHNOLOGY, Pimpri, Pune                                                                                     Department of Artificial Intelligence & Data Science               
+  Academic Year: 2025-2026
+15-Nov-2025
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+1
+Table of Contents
+15-Nov-2025
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+2
+Table of Contents
+15-Nov-2025
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+3
+Table of Contents
+15-Nov-2025
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+4
+Table of Contents
+15-Nov-2025
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+5
+Table of Contents
+15-Nov-2025
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+6
+14-Nov-25
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+7
+Brief Background of the Problem
+Property insurance underwriting is still mostly manual, making it slow and sometimes inconsistent.
+Rising claims, climate risks, and complex property factors make accurate risk assessment difficult.
+Traditional methods do not fully use the large amount of available data.
+Importance in the Current Context
+The industry is shifting toward 
+AI-based underwriting
+ for faster and more accurate decisions.
+Data-driven risk prediction helps minimize losses and ensures fair premium pricing.
+Standardization and transparency are becoming essential for insurers.
+Motivation for Choosing the Topic
+High demand for intelligent, automated solutions in the insurance sector.
+Opportunity to apply ML to a real-world, practical problem.
+Aim to improve accuracy, reduce manual errors, and support better underwriting decisions.
+Introduction
+14-Nov-25
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+8
+Literature Survey
+Research Work
+Key Contribution
+Limitation
+Ram & Nambiar (2025)
+AI-enhanced underwriting for Indian insurers
+Limited technical model details
+Lundberg & Lee (2017)
+Explainability using SHAP
+Computationally intensive
+LeCun et al. (2015)
+Deep learning foundations
+Not insurance-specific
+Khan & Abbas (2023)
+RAG for insurance workflows
+Focus on claims, not underwriting
+Davenport & 
+Ronanki
+ (2018)
+AI application in real-world businesses
+High-level, conceptual only
+14-Nov-25
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+9
+Research Gaps from Literature review
+Research Gaps Identified
+Most existing studies address only one aspect—either 
+risk prediction
+ or 
+claims analysis
+, with very few offering a combined framework for 
+risk scoring and premium recommendation
+.
+Current ML-based underwriting approaches lack 
+clear and interpretable explanations
+, making automated decisions difficult for insurers to trust.
+Real-world insurance factors such as 
+construction material, environmental hazards, structural age, and property condition
+ are often missing in previous models.
+Advanced techniques like 
+LLMs and Retrieval-Augmented Generation (RAG)
+ are rarely applied to provide contextual property insights or regulatory references during underwriting.
+There is 
+no standardized method
+ for calculating premiums using ML aligned with predicted risk categories.
+Many existing datasets are 
+synthetic, generalized, or incomplete
+, lacking the detailed property-level information needed for accurate underwriting.
+Prior research is mostly experimental, with 
+limited validation in real industry workflows
+ or actual insurer environments.
+14-Nov-25
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+10
+Problem Statement
+Property insurance underwriting continues to depend on 
+manual reviews
+, subjective judgment, and fragmented data analysis. This leads to inconsistent risk classification, delays in policy approvals, and difficulty in handling large volumes of property and claims data.
+Traditional methods fail to capture complex relationships between property attributes, environmental risks, and historical claim patterns.
+There is a need for an 
+AI-driven, data-centric system
+ that can automatically evaluate property risk and recommend fair, standardized premium amounts with improved accuracy.
+Limitations of Existing Solutions
+Manual evaluation leads to 
+inconsistency and bias
+.
+Current tools handle 
+risk or premium
+ separately, not together.
+Lack of 
+explainability
+ reduces trust in automated decisions.
+Property datasets used in existing systems are often 
+generic or incomplete
+.
+Slow processing results in longer 
+policy approval time
+.
+14-Nov-25
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+11
+Main Objective
+To design and develop an 
+AI-driven underwriting system
+ that accurately predicts property risk levels and recommends optimal insurance premiums using machine learning and explainable AI.
+Specific Objectives
+To collect, preprocess, and analyze property datasets including structural details, location risks, and claim history.
+To build ML models for 
+risk classification
+ (Low / Medium / High) using algorithms like Random Forest and 
+XGBoost
+.
+To develop a 
+premium recommendation model
+ based on property features and predicted risk levels.
+To incorporate 
+Explainable AI (XAI)
+ methods such as SHAP for transparent decision-making.
+To evaluate model performance using metrics like accuracy, confusion matrix, RMSE, and MAE.
+To design a simple, user-friendly system that supports 
+faster and more consistent underwriting
+.
+To ensure the solution is scalable and adaptable for different types of properties.
+Objectives
+14-Nov-25
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+12
+Scope of Project
+Boundaries of the Project
+The project focuses on developing an 
+AI-based system
+ for property insurance underwriting with two core outputs:
+(1) Risk classification
+ and 
+(2) Premium recommendation
+.
+The system analyzes property-related data such as 
+location, construction type, structural age, claim history, and environmental risks
+.
+Machine learning models, regression techniques, and 
+Explainable AI (XAI)
+ tools are used to ensure accurate and transparent predictions.
+The project includes 
+data preprocessing, feature engineering, model training, evaluation
+, and a simple interface to demonstrate results.
+Exclusions / Limitations
+The system does 
+not
+ replace official underwriting processes or make legally binding premium decisions.
+Real-time data integration from government or insurance APIs is 
+not included
+ in the current scope.
+The project does not address 
+fraud detection
+, claims settlement, or policy issuance workflows.
+Highly complex geospatial, IoT, or satellite-based risk factors are outside the current scope 
+of the project.
+14-Nov-25
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+13
+The system ingests underwriter-uploaded documents and external risk data (flood risk, crime rate, weather, credit score).
+A RAG module extracts key information, which is combined into features for the ML engine to perform 
+risk scoring
+ and 
+premium prediction
+.
+The Explainability Engine (SHAP) then generates clear insights, which are finally presented back to the underwriter for informed decision-making.
+Methodology & System Architecture 
+14-Nov-25
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+14
+-Tools and Technologies Used
+Programming:
+ Python
+Libraries:
+ Pandas, NumPy, Scikit-learn, 
+XGBoost
+, Matplotlib
+Explainability:
+ SHAP
+Development Environment:
+ 
+Jupyter
+ Notebook / Google Colab
+Optional UI:
+ Flask / 
+Streamlit
+-Dataset Description
+Contains property features such as 
+construction type, location, area, building age, previous claims
+, and hazard indicators.
+Includes target labels for 
+risk category
+ and 
+premium amount
+.
+Data is cleaned, encoded, and standardized for ML models.
+Dataset sourced from publicly available insurance data or synthetic datasets aligned with industry attributes.
+Implementation 
+Screenshots/code snippets
+• Models/algorithms
+• Tools (e.g., Python, TensorFlow)
+15-Nov-2025
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+15
+Result
+ and Evaluation
+Performance metrics
+• Charts/graphs placeholder
+• Comparison with baseline
+15-Nov-2025
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+16
+14-Nov-25
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+17
+Technical / Research Challenges
+Incomplete and inconsistent property data required extensive preprocessing.
+Combining RAG document insights with external API data was complex.
+Balancing performance for both 
+risk classification
+ and 
+premium prediction
+ took multiple tuning cycles.
+SHAP explainability added extra computation and integration steps.
+Limited real-world underwriting datasets required synthetic augmentation.
+How They Were Addressed
+Applied thorough data cleaning and feature engineering.
+Built a structured pipeline to merge RAG, API, and tabular features.
+Used cross-validation and hyperparameter tuning to optimize models.
+Integrated SHAP for clear and interpretable outputs.
+Supplemented with synthetic and publicly available datasets.
+Challenges Faced
+14-Nov-25
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+18
+Summary of Findings
+The developed system successfully automates key parts of property insurance underwriting using 
+machine learning and RAG-based document analysis
+.
+Risk classification models provided reliable predictions for 
+Low / Medium / High
+ risk segments.
+The premium recommendation model produced 
+consistent and data-driven estimates
+, improving transparency in pricing.
+SHAP explainability added clear insights into how property features influence both risk and premium outcomes, increasing trust and interpretability.
+Achievements
+Built an integrated pipeline combining 
+document extraction, external risk data, ML models, and explainability
+.
+Achieved strong model performance in both risk prediction and premium estimation.
+Created a simple, user-oriented output flow supporting faster and more objective underwriting decisions.
+Designed a modular system that can be 
+extended with APIs, geospatial data, and insurer datasets
+ in future versions.
+Conclusion
+14-Nov-25
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+19
+Improvement Scope
+Integrate 
+real-time external APIs
+ for dynamic risk factors such as weather alerts, crime data, and hazard indices.
+Expand the dataset with 
+real insurer-provided property data
+ for better accuracy and industry alignment.
+Improve premium prediction using more advanced models like 
+Neural Networks or Gradient Boosting Ensembles
+.
+Enhance explainability with richer visualization dashboards for underwriters.
+Continuation Ideas
+Build a complete 
+web-based underwriting assistant
+ with automated document uploads, predictions, and risk summaries.
+Add 
+geospatial analysis
+ (GIS, satellite data) to strengthen location-based risk assessment.
+Implement 
+LLM-based assistants
+ to help underwriters generate reports or summarize documents.
+Deploy the system on cloud platforms (AWS / Azure) for scalability and real-time usage.
+Future Work
+14-Nov-25
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+20
+Published Papers/Patents
+IEEE or Springer Scopus paper details
+Patents details if published
+14-Nov-25
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+21
+References
+S. Bhattacharya, “AI revolution in insurance: bridging research and reality,” 
+Frontiers in Artificial Intelligence
+, 2025. 
+PMC
+Jamie Wu, “Multiplicative SHAP values: advancing interpretable machine learning in general insurance pricing,” Actuaries Institute, 2025. 
+content.actuaries.asn.au
+“Explainable AI for paid-up risk management in life insurance products,” 
+Insurance Mathematics & Economics
+, vol. …, 2023. 
+ScienceDirect
+M. van Bekkum, F. Zuiderveen 
+Borgesius
+ & T. 
+Heskes
+, “AI, insurance, discrimination and unfair differentiation: an overview and research agenda,” 
+arXiv
+ preprint, 2024. 
+arXiv
+“Explainable AI and interpretable model for insurance premium prediction,” 
+Journal of Artificial Intelligence & Innovation
+, vol. 5, no.1, pp. 53758-…, 2023. 
+Tech Science
+Thank you
+Q&A
+15-Nov-2025
+Department of Artificial Intelligence and Data Science, DIT, Pimpri, Pune
+22

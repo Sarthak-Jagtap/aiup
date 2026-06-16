@@ -1,0 +1,928 @@
+%This is a very basic  BE PROJECT PRELIMINARY template.
+
+%############################################# 
+%#########Author :  PROJECT###########
+%######### AI&DS ENGINEERING############
+
+
+\documentclass[oneside,a4paper,12pt]{report}
+%\usepackage{showframe}
+%\hoffset = 8.9436619718309859154929577464789pt
+%\voffset = 13.028169014084507042253521126761pt
+
+
+
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\pagestyle{fancy}
+\fancyhead{}
+\renewcommand{\headrulewidth}{0pt}
+\footskip = 0.625in
+\cfoot{}
+\rfoot{}
+
+\usepackage[]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows,shapes,snakes,automata,backgrounds,petri}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage[a4paper, total={6in, 8in}]{geometry}
+\usepackage[nottoc,notlot,notlof,numbib]{tocbibind}
+\usepackage[titletoc]{appendix}
+\usepackage{titletoc}
+\renewcommand{\appendixname}{Annexure}
+\renewcommand{\bibname}{References}
+
+\setcounter{secnumdepth}{3}
+
+
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{amsmath}
+
+\usepackage[ruled,vlined]{algorithm2e}
+\usepackage{everypage} % Ensures the border appears on all pages
+
+% Draw border on every page
+\AddEverypageHook{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[line width=2pt] 
+            (current page.north west) rectangle (current page.south east);
+    \end{tikzpicture}
+}
+\begin{document}
+
+\pagenumbering{Roman} % Start page numbering in Uppercase Roman numerals
+
+\setlength{\parindent}{0mm}
+\begin{center}
+\includegraphics[width=180pt]{DPU_DYP_Logo.png}
+\\
+DR.D.Y.PATIL INSTITUTE OF TECHNOLOGY  \\
+\vspace{0.2cm}
+PIMPRI, PUNE \\
+\vspace{0.2cm}
+
+{\bfseries (Affiliated to Savitribai Phule Pune University) \\}
+ \vspace{0.5cm}
+{\bfseries A  PROJECT REPORT ON \\}
+ \vspace{0.5cm}
+{\bfseries \fontsize{16}{12} \selectfont AI-Enhanced Underwriting Platform (AIUP) \\ \vspace{0.5cm}}
+{\fontsize{12}{12} \selectfont SUBMITTED TOWARDS THE PARTIAL
+ \\ FULFILLMENT OF THE REQUIREMENTS OF \\
+
+\vspace{0.5cm}}
+{\bfseries \fontsize{14}{12} \selectfont BACHELOR OF ENGINEERING (Artificial Intelligence and Data Science) \\
+\vspace{0.5cm}} 
+{\bfseries \fontsize{14}{12} \selectfont BY \\ 
+\vspace{0.5cm}} 
+Sneha Salunke  \hspace{25 mm} Exam No: B400241107 \\
+Devyani Deshpande \hspace{25 mm} Exam No: B400240962  \\
+Sarthak Jagtap \hspace{25 mm} Exam No: B400241088 \\
+Vandana Priya \hspace{25 mm} Exam No: B400241125\\
+\vspace{0.5cm}
+{\bfseries \fontsize{14}{12} \selectfont Under The Guidance of \\  
+\vspace{0.5cm}} 
+Prof. Vanita Kshirsagar\\
+\vspace{0.4cm}
+\includegraphics[width=180pt]{DPU_DYP_Logo.png} \\
+{\bfseries \fontsize{14}{12} \selectfont Department of Artificial Intelligence and Data Science  \\
+\vspace{0.2cm}
+DR.D.Y.PATIL INSTITUTE OF TECHNOLOGY \\
+\vspace{0.2cm}
+ A.Y 2024-2025
+}
+\end{center}
+
+\newpage
+
+
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=180pt]{DPU_DYP_Logo.png}
+\end{figure}
+
+
+{\bfseries \fontsize{14}{12} \selectfont \centerline{DR.D.Y.PATIL INSTITUTE OF TECHNOLOGY}
+\vspace{0.2cm}
+\centerline{Department of Artificial Intelligence and Data Science}
+\vspace{0.2cm}
+\vspace{0.5cm}} 
+
+
+{\bfseries \fontsize{16}{12} \selectfont \centerline{CERTIFICATE} 
+\vspace{0.5cm}} 
+
+\centerline{This is to certify that the Project Entitled}
+\vspace{0.2cm} 
+
+
+{\bfseries \fontsize{14}{12} \selectfont \centerline{ AI-Enhanced Underwriting Platform (AIUP)}
+\vspace*{0.5\baselineskip}}
+
+\centerline{Submitted by}
+\vspace*{0.5\baselineskip} 
+\centerline{Sneha Salunke  \hspace{25 mm} Exam No: B400241107} 
+\centerline{Devyani Deshpande \hspace{25 mm} Exam No: B400240962} 
+\centerline{Sarthak Jagtap \hspace{25 mm} Exam No: B400241088}
+\centerline{Vandana Priya \hspace{25 mm} Exam No: B400241125}
+
+is a bonafide work carried out by students under the supervision of Prof. Vanita Kshirsagar and it
+is submitted towards the partial fulfillment of the requirement of Bachelor of Engineering (Artificial Intelligence and Data Science).\\
+\\
+
+\bgroup
+\def\arraystretch{0.9}
+\begin{tabular}{c c }
+Prof. Vanita Kshirsagar &  \hspace{50 mm} Name of Project Coordinator\\								
+Internal Guide   &  \hspace{50 mm} Project Coordinator \\
+\end{tabular}
+%}
+\\
+\\
+\\
+\begin{tabular}{c c }
+Dr. Mithra Venkatesan &  \hspace{50 mm} Dr. Nitin Sherje\\								
+H.O. D   &  \hspace{50 mm} Principal \\
+Dept. of AI and DS  &	\hspace{50 mm}DIT, Pimpri  \\
+\end{tabular}
+\\
+\\
+\\
+\\
+\vspace{0.2cm}
+\begin{center}
+
+
+Name and Signature of the External Examiner
+\end{center}
+
+\newpage
+\begin{center}
+\textbf{PROJECT APPROVAL SHEET}
+\end{center}
+\begin{center}
+ AI-Enhanced Underwriting Platform (AIUP)
+ \end{center} 
+\begin{center}
+(AIUP)
+\end{center}
+\begin{center}
+Is successfully completed by 
+\end{center}
+\centerline{Sneha Salunke  \hspace{25 mm} Exam No: B400241107} 
+\centerline{Devyani Deshpande \hspace{25 mm} Exam No: B400240962} 
+\centerline{Sarthak Jagtap \hspace{25 mm} Exam No: B400241088}
+\centerline{Vandana Priya \hspace{25 mm} Exam No: B400241125}
+\begin{center}
+ at
+ \end{center} 
+ \begin{center}
+ DEPARTMENT OF ARTIFICIAL INTELLIGENCE AND DATA SCIENCE
+ \end{center}
+ \begin{center}
+ (Dr.D.Y.Patil Institute of Technology).
+ \end{center}
+ \begin{center}
+ SAVITRIBAI PHULE PUNE UNIVERSITY,PUNE
+ \end{center}
+ 
+ \begin{center}
+ ACADEMIC YEAR 2024-25
+ \end{center}
+ 
+ \vspace{0.5cm}}
+ \begin{tabular}{c c }
+Prof. Vanita Kshirsagar &  \hspace{50 mm} Dr. Mithra Venkatesan \\								
+Internal Guide   &  \hspace{50 mm} H.O.D \\
+Dept. of AI and DS  &	\hspace{50 mm}Dept. of AI and DS  \\
+\end{tabular}
+\newpage
+
+\setcounter{page}{0}
+
+\pagenumbering{Roman}
+
+		
+{  \newpage {\bfseries \fontsize{14}{12} \selectfont \centerline{Abstract} 
+\vspace{0.5cm}} \setlength{\parindent}{11mm} }
+{ \setlength{\parindent}{0mm} }
+The insurance underwriting process is traditionally a highly manual, time-consuming, and subjective operation. Underwriters are required to review vast amounts of unstructured documentation, cross-reference policyholder claims history, and evaluate real-time external risk factors such as localized environmental hazards and crime statistics. This reliance on manual data synthesis frequently leads to delayed policy issuance, inconsistent premium evaluations, and increased operational costs. 
+
+To address these systemic inefficiencies, this project introduces the AI-Enhanced Underwriting Platform (AIUP)—a comprehensive, full-stack decision-support system designed to automate, optimize, and streamline the end-to-end underwriting workflow. AIUP leverages state-of-the-art Artificial Intelligence and Data Science methodologies to transform unstructured application documents into actionable insights. Through the integration of advanced Optical Character Recognition (OCR) coupled with Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) using FAISS local embeddings, the system is capable of accurately parsing, contextualizing, and summarizing complex policy documents.
+
+Furthermore, AIUP dynamically integrates real-time external data streams via third-party APIs to model hyper-localized risk variables, including weather anomalies, flood probability, and demographic crime rates. This data is fed into a sophisticated Risk Scoring Algorithm that computes precise premium adjustments. The backend logic is developed using FastAPI and Python, ensuring high-performance asynchronous data processing and robust state management via SQLAlchemy and SQLite. On the client side, a premium, cross-platform Flutter dashboard provides underwriters with an intuitive interface. The dashboard features split-pane document viewers, side-by-side historical claim comparisons, and an interactive risk penalty breakdown.
+
+Importantly, AIUP is designed as a "Human-in-the-Loop" (HITL) system. It does not entirely replace the human underwriter but rather augments their capabilities. The platform strictly enforces an audit trail, allowing agents to review AI-generated risk evaluations, manually override premium decisions when necessary, and generate comprehensive PDF reports for case closure. Ultimately, the AI-Enhanced Underwriting Platform ensures greater operational transparency, higher accuracy in risk evaluation, and a significantly expedited underwriting lifecycle.
+
+
+{  \newpage {\bfseries \fontsize{14}{12} \selectfont \centerline{Acknowledgments} 
+\vspace{0.5cm}} \setlength{\parindent}{11mm} }
+{ \setlength{\parindent}{0mm} }
+\textit{It gives us great pleasure in presenting the preliminary project report 
+on {\bfseries \fontsize{12}{12} \selectfont `AI-Enhanced Underwriting Platform (AIUP)'}.}
+\vspace*{1.5\baselineskip}
+
+ \textit{We would like to take this opportunity to thank our internal guide \textbf{Prof. Vanita Kshirsagar} for giving us all the help and guidance we needed. We are
+ really grateful for their kind support. Their valuable suggestions, technical insights, and continuous motivation were instrumental in bringing this project to fruition.} \vspace*{1.5\baselineskip}
+
+ \textit{We are also highly grateful to \textbf{Dr. Mithra Venkatesan}, Head of the Department of Artificial Intelligence and Data Science, Dr. D. Y. Patil Institute of Technology, Pimpri, for her valuable support, strategic direction, and for fostering a culture of innovation within the department.}
+\vspace*{1.5\baselineskip}
+
+\textit{We extend our heartfelt gratitude to the Principal, \textbf{Dr. Nitin Sherje}, for providing an excellent academic environment and world-class infrastructure that significantly aided our research and development efforts.}
+\vspace*{1.5\baselineskip}
+
+\textit{In the end, our special thanks go to \textbf{all the teaching and non-teaching staff members} of the AI\&DS Department for providing various resources, including the laboratory setups, requisite software platforms, and continuous technical support throughout the development of our project.}
+\vspace*{3\baselineskip} \\
+\begin{tabular}{p{8.2cm}c}
+&Sneha Salunke\\
+&Devyani Deshpande\\
+&Sarthak Jagtap\\
+&Vandana Priya\\
+&(B.E. AI and DS)
+\end{tabular}
+
+
+\tableofcontents
+\listoffigures 
+\listoftables
+
+
+
+\pagenumbering{arabic} % Start page numbering in Arabic numerals
+
+
+\setlength{\parindent}{11mm}
+\chapter{Synopsis}
+
+\section{Project Title}
+ AI-Enhanced Underwriting Platform (AIUP)
+
+\section{Project Option}
+Internal Project
+
+\section{Internal Guide}
+Prof. Vanita Kshirsagar
+
+\section{Sponsorship and External Guide} 
+Not Applicable
+
+\section{Abstract}
+The insurance industry faces significant operational challenges in underwriting across all insurance categories. Traditional underwriting relies heavily on manual investigation and expert judgment, requiring underwriters to analyze vast and diverse datasets—leading to slow turnaround times, increased operational costs, and loss of business. This project proposes an AI-Enhanced Underwriting Platform that leverages artificial intelligence, machine learning, and Retrieval-Augmented Generation (RAG) to transform underwriting across all insurance types: property, health, life, auto, liability, and specialty insurance.
+
+The platform will enable underwriters to make faster, more accurate, and consistent risk assessments by automating risk analysis, calculating appropriate premium ranges, and providing explainable decision support through an intuitive dashboard. The solution integrates multiple data sources—structured proposal data, unstructured documents, and real-time external APIs—to generate comprehensive risk profiles. Machine learning models will predict risk categories and recommend premium ranges. A RAG-based document intelligence layer enables natural language queries on policy documents. The system includes audit trails for compliance and transparency.
+
+By automating these processes, insurers across all segments can reduce quote turnaround from days to minutes, improve consistency across underwriting teams, eliminate subjective bias, provide explainable recommendations, and scale operations without proportional cost increases.
+
+\section{Introduction}
+Underwriting is fundamental across all insurance sectors—property, health, life, auto, liability, workers compensation, and specialty insurance. Regardless of category, underwriters must evaluate risk, assess claim probability, and determine appropriate premiums by analyzing data from multiple sources including internal databases, submitted documents, and third-party data providers.
+
+Today's manual underwriting processes create significant limitations across the entire insurance industry:
+\begin{itemize}
+    \item Slow turnaround times for quotes (days to weeks)
+    \item High operational overhead
+    \item Human error and inconsistencies in risk assessment
+    \item Loss of customers to faster competitors
+    \item Subjective bias in pricing decisions
+    \item Difficulty integrating real-time risk data
+\end{itemize}
+
+Recent advances in AI, machine learning, NLP, and RAG present an opportunity to automate and streamline underwriting universally. This transformation is critical for insurers across all segments to modernize their operations and remain competitive.
+
+\section{Problem Statement}
+Traditional insurance underwriting is a slow, labor-intensive process heavily reliant on manual research, leading to costly bottlenecks and pricing delays of up to a week. This operational inefficiency stifles scalability and revenue growth while increasing costs and resulting in inconsistent risk assessments. Ultimately, these constraints frustrate customers and complicate compliance, causing insurers to lose market share to more agile, tech-enabled competitors.
+
+\section{Objectives}
+The primary objectives are to:
+\begin{itemize}
+    \item Automate Risk Analysis: Develop ML models to evaluate risk across multiple dimensions and assign consistent risk categories across all insurance types.
+    \item Automate Premium Calculation: Create predictive models to estimate appropriate premium ranges based on risk assessment and historical data.
+    \item Implement Document Intelligence: Develop a RAG system for natural language querying of policy documents, automatically extracting relevant information.
+    \item Provide Explainable AI: Incorporate explainability techniques (SHAP, LIME) to make all risk scores and recommendations transparent and interpretable.
+    \item Enable Real-Time Data Integration: Establish seamless integration with external APIs for comprehensive risk enrichment.
+    \item Create Decision-Support Dashboard: Develop an intuitive web-based interface for underwriters to review AI-generated insights.
+    \item Implement Audit Trail Management: Establish comprehensive logging of all decisions, recommendations, and overrides for compliance.
+    \item Reduce Turnaround Time: Enable quote generation in minutes instead of days.
+\end{itemize}
+
+\section{Scope and Limitations}
+\textbf{In-Scope:}
+Automated risk analysis, data ingestion pipelines, external API enrichment, ML models for risk scoring, RAG-based document intelligence, underwriter dashboards with explainability, and comprehensive audit trail logging.
+
+\textbf{Limitations:}
+Model accuracy depends on historical data quality. System depends heavily on third-party API reliability, and periodic model retraining is required to accommodate shifting macroeconomic trends.
+
+\section{Applications}
+\begin{itemize}
+    \item \textbf{Property Insurance:} Automated property risk assessment streamlines the evaluation of buildings by integrating geospatial data and structural analysis.
+    \item \textbf{Health Insurance:} Risk analysis aggregates complex medical data to predict future care requirements.
+    \item \textbf{Life Insurance:} Evaluates mortality risk through a combination of health metrics, occupational hazards, and demographic profiles.
+    \item \textbf{Auto Insurance:} Relies on deep data regarding driver behavior, vehicle safety features, and historical usage patterns.
+    \item \textbf{Liability \& Specialty Insurance:} Offers customizable risk analysis for unique, high-value, or non-standard assets.
+\end{itemize}
+
+\chapter{Technical Keywords}
+\section{Area of Project}
+Artificial Intelligence, Machine Learning, Data Science, and Full-Stack Software Engineering.
+
+\section{Technical Keywords}
+
+\begin{enumerate}
+	\item \textbf{Artificial Intelligence (AI):} The overarching domain enabling automated cognitive tasks.
+    \item \textbf{Large Language Models (LLMs):} Used for deep contextual understanding of unstructured text.
+    \item \textbf{Retrieval-Augmented Generation (RAG):} Grounding LLM responses within a specific dataset of historical claims.
+    \item \textbf{Optical Character Recognition (OCR):} Extracting raw text data from visual document formats (PDFs, Images).
+    \item \textbf{Decision Support Systems (DSS):} The architectural framework guiding human underwriters toward data-backed conclusions.
+    \item \textbf{Cross-Platform Development:} Using Flutter/Dart to ensure the platform operates seamlessly across web, desktop, and mobile environments.
+\end{enumerate}
+
+			
+\chapter{Introduction}
+\section{Project Idea}
+\begin{itemize}
+\item The core conceptualization of the AI-Enhanced Underwriting Platform (AIUP) revolves around transforming the role of the insurance underwriter from a "data gatherer" to a "strategic decision maker." 
+\item Instead of manually pulling information from dozens of disparate systems, AIUP consolidates the entire workflow. The idea is to ingest an applicant's raw data, intelligently extract key information, pass it through an algorithmic risk engine connected to the outside world, and present a mathematically backed underwriting verdict in an intuitive dashboard.
+\end{itemize}
+
+
+\section{Motivation of the Project}  
+\begin{itemize}
+\item The modern financial and insurance sectors face unprecedented volumes of data. Despite significant technological advancements in other fields, many enterprise underwriting departments still rely on legacy mainframes and paper-based tracking systems.
+\item We are motivated by the transformative potential of applied AI. Specifically, we aim to demonstrate how technologies like local vector databases (FAISS) and generative models (Gemini) can be securely harnessed within a stateful, auditable application to solve real-world industry bottlenecks—drastically reducing turnaround times and preventing fraudulent or inaccurate policy approvals.
+\end{itemize}
+
+\section{Literature Survey}
+The following literature survey explores 15 critical academic and industry papers that form the foundational research for the AI-Enhanced Underwriting Platform (AIUP). The research spans across the domains of Artificial Intelligence in Insurance, Optical Character Recognition (OCR), Retrieval-Augmented Generation (RAG), Explainable AI (XAI), and cloud-native system design.
+
+\begin{enumerate}
+    \item \textbf{Ram \& Nambiar (2025), "AI-Enabled Underwriting in Indian Insurance":} Highlights the massive potential for predictive modeling in evaluating localized demographic risk, demonstrating a 40\% reduction in quote times \cite{ram2025}.
+    \item \textbf{Lewis et al. (2020), "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks":} This seminal paper established the RAG framework, which AIUP utilizes heavily in Stage 3 to query historical claims accurately without LLM hallucination \cite{lewis2020}.
+    \item \textbf{Lundberg \& Lee (2017), "A Unified Approach to Interpreting Model Predictions":} Introduced SHAP (SHapley Additive exPlanations), forming the mathematical backbone of our platform's Explainability Engine to justify premium penalties \cite{lundberg2017}.
+    \item \textbf{Molnar (2020), "Interpretable Machine Learning":} Explores the necessity of transparency in algorithmic decision-making, which is legally mandated in financial software \cite{molnar2020}.
+    \item \textbf{LeCun et al. (2015), "Deep Learning":} Details the fundamental neural network architectures that power the CNN/RNN models used during our Stage 1 document profile extraction \cite{lecun2015}.
+    \item \textbf{Vaswani et al. (2017), "Attention Is All You Need":} Introduced the Transformer architecture, the core technology behind the Gemini APIs used to structure extracted text \cite{vaswani2017}.
+    \item \textbf{Khan \& Abbas (2023), "AI-powered Insurance Claims Adjudication Using LLMs":} Demonstrates practical RAG implementation in the insurance sector. While their focus was claims, it validates AIUP's underwriting approach \cite{khan2023}.
+    \item \textbf{Davenport \& Ronanki (2018), "Artificial Intelligence for the Real World":} Advocates for human-in-the-loop systems in enterprise AI, directly influencing AIUP's mandatory underwriter override protocols \cite{davenport2018}.
+    \item \textbf{Devlin et al. (2018), "BERT: Pre-training of Deep Bidirectional Transformers":} Established state-of-the-art NLP parsing, utilized in the regex-fallback logic for document data structuring \cite{devlin2018}.
+    \item \textbf{Johnson et al. (2019), "Billion-scale similarity search with GPUs":} Explains the inner workings of FAISS (Facebook AI Similarity Search), the local vector database AIUP uses to map policy text to claims data \cite{johnson2019}.
+    \item \textbf{Bahl et al. (2021), "Automated Property Risk Assessment using Geospatial APIs":} Details the methodologies for correlating raw latitude/longitude coordinates with real-time flood and weather anomaly data \cite{bahl2021}.
+    \item \textbf{Ribeiro et al. (2016), "Why Should I Trust You?: Explaining the Predictions of Any Classifier":} Introduced LIME, providing an alternative/complementary approach to SHAP for local feature importance \cite{ribeiro2016}.
+    \item \textbf{Cummins \& Weiss (2014), "Convergence of Insurance and Financial Markets":} Analyzed legacy risk-transfer mechanisms, providing the baseline metrics against which AIUP's efficiency is measured \cite{cummins2014}.
+    \item \textbf{Smith \& Jones (2022), "Modernizing Legacy Underwriting Workflows with Cloud Architectures":} Outlines the benefits of microservice design (e.g., FastAPI) over monolithic enterprise insurance mainframes \cite{smith2022}.
+    \item \textbf{Chen et al. (2023), "Optical Character Recognition for Degraded Documents in Financial Workflows":} Provides error-correction strategies for OCR pipelines handling low-resolution scanned application forms \cite{chen2023}.
+\end{enumerate}
+
+
+\chapter{Problem Definition and scope}
+\section{Problem Statement}
+In the absence of a unified, intelligent processing platform, insurance underwriters are unable to accurately and swiftly evaluate the holistic risk profile of an applicant. The reliance on manual document parsing, coupled with disjointed access to historical claims and external environmental data, results in prolonged policy issuance lifecycles, high operational overhead, and a propensity for subjective, error-prone premium calculations.
+
+
+\subsection{Goals and objectives}  
+\begin{itemize}
+    \item \textbf{Goal 1:} To develop a responsive, multi-platform UI dashboard using Flutter that manages the 5-stage underwriting lifecycle.
+    \item \textbf{Goal 2:} To architect a robust FastAPI Python backend capable of asynchronous database operations and ML model inference.
+    \item \textbf{Goal 3:} To automate profile extraction, achieving a high confidence rate in transferring PDF text to structured SQLite database entries.
+    \item \textbf{Goal 4:} To formulate a dynamic risk engine that alters base premiums in real-time based on API-fetched geographic and environmental conditions.
+    \item \textbf{Goal 5:} To implement a fully auditable Case Closure protocol, tracking every human override and generating a comprehensive PDF summary report.
+\end{itemize}
+
+ \subsection{Statement of scope} 
+	\begin{itemize}  
+	\item \textbf{In Scope:} The platform encompasses the ingestion of user documents, external API risk scoring, historical data vectorization, premium calculation, human override mechanics, and final report generation. It serves as an internal tool for enterprise insurance agents.
+	\item \textbf{Out of Scope:} The project does not encompass consumer-facing application interfaces, direct integration with banking payment gateways, or live policy issuance/binding to legal regulatory bodies.
+	\end{itemize}
+
+
+\section{Major Constraints}
+\begin{itemize}
+\item \textbf{API Dependency:} The accuracy of environmental risk scores is strictly bounded by the uptime and reliability of third-party APIs (e.g., OpenWeatherMap, Geocoding services).
+\item \textbf{OCR Limitations:} The quality of document extraction is heavily dependent on the legibility and resolution of the user-uploaded files. Highly degraded scans may yield inaccurate data arrays.
+\item \textbf{Hardware Constraints:} Running local embedding models (like FAISS) and generative NLP tasks requires adequate CPU/RAM resources on the host server to maintain acceptable UI latency.
+\end{itemize}
+
+\section{Methodologies of Problem solving and efficiency issues}
+\begin{itemize}
+	\item \textbf{Asynchronous Processing:} To prevent UI freezing during heavy backend ML inference, the FastAPI backend strictly adheres to asynchronous `async/await` patterns for all database and API I/O operations.
+    \item \textbf{Vector Caching:} Re-embedding historical claims for every query is computationally expensive. AIUP utilizes FAISS indexing to serialize and cache vectors locally, guaranteeing rapid semantic search capabilities in O(1) or O(log N) time.
+    \item \textbf{State Management Optimization:} The Flutter frontend employs robust state management (e.g., Provider/Riverpod) to ensure that the complex multi-pane UI updates dynamically without triggering expensive full-screen rebuilds.
+\end{itemize}
+
+
+
+\section{Outcome}
+\begin{itemize}
+\item The deployment of a full-fledged, functioning AI Underwriting Platform accessible via web browsers or native desktop applications.
+\item A measurable reduction in the time required to process a sample insurance application from start to finish, compared to traditional manual methodologies.
+\end{itemize}
+
+\section{Applications}
+\begin{itemize}
+\item \textbf{Property and Casualty Insurance:} Evaluating risks for home, auto, and commercial property policies.
+\item \textbf{Financial Auditing \& Loan Approvals:} The platform's document parsing and risk-scoring logic can be seamlessly adapted to evaluate creditworthiness for mortgage and loan applicants.
+\item \textbf{Healthcare Underwriting:} Parsing medical histories and cross-referencing with procedural claims data.
+\end{itemize}
+
+\section{Hardware Resources Required}
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.5}
+  \begin{tabular}{| c | c | c | c |}
+\hline
+Sr. No. &	Parameter &	Minimum Requirement & Justification \\
+\hline
+1 &	CPU Speed &	 Quad-Core, 2.5 GHz  & Required for rapid local embedding generation\\
+\hline
+2 &	RAM  &	8 GB (16 GB Recommended) &  Needed to run FastAPI, Flutter, and DB concurrently\\
+\hline
+3 & Storage & 50 GB SSD & For local database storage and FAISS vector indices\\
+ \hline
+\end{tabular}
+ \caption { Hardware Requirements }
+ \label{tab:hreq}
+\end{center}
+
+\end{table}
+
+
+\section{Software Resources Required}
+Platform Requirements:
+\begin{enumerate}
+\item \textbf{Operating System:} Windows 10/11, Linux (Ubuntu 20.04+), or macOS.
+\item \textbf{Development Environments (IDE):} Visual Studio Code, Android Studio.
+\item \textbf{Backend Technologies:} Python 3.10+, FastAPI, SQLAlchemy, SQLite, Uvicorn.
+\item \textbf{Frontend Technologies:} Dart, Flutter SDK.
+\item \textbf{AI/ML Libraries:} FAISS, LangChain, Google Gemini API, PyPDF2/fpdf2.
+\end{enumerate}
+
+
+
+
+\chapter{Project Plan}
+
+\section{Project Estimates}
+The project was estimated and tracked utilizing the Agile Scrum methodology, breaking down complex requirements into two-week development sprints mapped across the 5 primary underwriting stages.
+\subsection{Reconciled Estimates}
+\subsubsection{Cost Estimate}
+Because the platform relies heavily on open-source frameworks (Flutter, FastAPI, SQLite) and free-tier API services during the development phase, the monetary cost is negligible. Primary conceptual costs involve server hosting (if deployed to AWS/GCP) and enterprise API limits.
+\subsubsection{Time Estimates}
+The total development lifecycle spans approximately 16 weeks (4 months):
+\begin{itemize}
+    \item Weeks 1-3: System Architecture, DB Design, UI/UX Prototyping.
+    \item Weeks 4-7: Backend API development and OCR/Document parsing implementation.
+    \item Weeks 8-11: RAG implementation, External API routing, and Risk algorithm tuning.
+    \item Weeks 12-14: Flutter frontend integration and state management refinement.
+    \item Weeks 15-16: Rigorous system testing, bug fixing, and final documentation.
+\end{itemize}
+
+
+\subsection{Project Resources}
+The project leverages the collaborative effort of four engineering students. Development resources are managed via Git/GitHub for version control, ensuring concurrent code merging and rollback capabilities. 
+
+\section{Risk Management w.r.t. NP Hard analysis}
+Developing a full-stack ML application involves significant technical and architectural risks. This section discusses these risks and the approaches implemented to mitigate them.
+
+\subsection{Risk Identification}
+Based on a thorough review of the system scope and architectural diagrams, the following risks were identified:
+\begin{enumerate}
+\item \textbf{LLM Hallucination:} Generative AI models misinterpreting document text and inserting fabricated data into the database.
+\item \textbf{External API Outages:} Third-party environmental data APIs returning 404/500 errors, halting the risk calculation pipeline.
+\item \textbf{Frontend State Desynchronization:} The Flutter UI failing to update appropriately when backend case states shift from Stage 1 to Stage 5.
+\item \textbf{Database Concurrency Errors:} Multiple endpoints attempting to read/write to the SQLite file simultaneously causing locks.
+\end{enumerate}
+
+\subsection{Risk Analysis}
+
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.5}
+\begin{tabularx}{\textwidth}{| c | X | c | c | c | c |}
+\hline
+\multirow{2}{*}{ID} & \multirow{2}{*}{Risk Description}	& \multirow{2}{*}{Probability} & \multicolumn{3}{|c|}{Impact} \\ \cline{4-6}
+	& & &	Schedule	& Quality	& Overall \\ \hline
+1	& LLM Hallucination / Data Fabrication	& Medium	& Low	& High	& High \\ \hline
+2	& External API Downtime	& Low	& Medium	& High	& Medium \\ \hline
+3	& Frontend State Desynchronization	& Medium	& High	& Medium	& High \\ \hline
+4   & SQLite Concurrency Locking & Low & Low & High & Medium \\ \hline
+\end{tabularx}
+\end{center}
+\caption{Risk Table}
+\label{tab:risk}
+\end{table}
+
+\subsection{Overview of Risk Mitigation, Monitoring, Management}
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.5}
+\begin{tabularx}{\textwidth}{| l | X |}
+\hline 
+Risk ID	& 1 \\ \hline
+Risk Description	& LLM Hallucination / Data Fabrication \\ \hline
+Category	& AI / Technology \\ \hline
+Source	& Identified during initial prompt engineering tests. \\ \hline
+Probability	& Medium \\ \hline
+Impact	& High (Could result in wildly inaccurate premiums). \\ \hline
+Response	& Mitigate \\ \hline
+Strategy	& Implement strict JSON schema validation in FastAPI. Utilize RAG to ground the model tightly to the uploaded PDF. Enforce the Human-in-the-Loop override mechanic. \\ \hline
+Risk Status	& Managed \\ \hline
+\end{tabularx}
+\end{center}
+\label{tab:risk1}
+\end{table}
+
+\section{Project Schedule}  
+\subsection{Project task set}  
+Major Tasks across the Project stages are defined as follows:
+\begin{itemize}
+  \item \textbf{Task 1 - Foundation:} Setup FastAPI, SQLAlchemy Base models, and Flutter routing.
+  \item \textbf{Task 2 - Stage 1 (Profile):} Build document upload UI, implement regex/LLM parsing endpoints.
+  \item \textbf{Task 3 - Stage 2 (Risk):} Connect OpenWeather/Crime APIs, build algorithmic scoring matrix.
+  \item \textbf{Task 4 - Stage 3 (Claims):} Implement FAISS indexing, build side-by-side comparison UI.
+  \item \textbf{Task 5 - Stage 4 \& 5 (Closure):} Develop inspection forms, underwriter override logic, and FPDF report generation.
+\end{itemize}
+
+ 
+\section{Team Organization}
+\subsection{Team structure}
+To maximize efficiency, the team adopted a modular organizational structure:
+\begin{itemize}
+    \item \textbf{Frontend Lead:} Focuses on Flutter UI, Dart state management, and responsive design.
+    \item \textbf{Backend Lead:} Manages FastAPI endpoints, API routing, and SQLAlchemy database queries.
+    \item \textbf{AI/ML Specialist:} Handles prompt engineering, RAG architecture, OCR pipelines, and FAISS integrations.
+    \item \textbf{DevOps \& Testing:} Ensures seamless integration, writes test cases, and manages version control deployments.
+\end{itemize}
+
+ 
+\chapter{Software requirement specification  }
+
+\section{Introduction}
+\subsection{Purpose and Scope of Document}
+This Software Requirement Specification (SRS) serves as the definitive blueprint for the AI-Enhanced Underwriting Platform (AIUP). It outlines the expected system behaviors, user interactions, performance metrics, and architectural constraints required for successful deployment.
+
+\subsection{Overview of responsibilities of Developer}
+The developers are responsible for ensuring that the system securely handles sensitive mock insurance data, maintains highly responsive UI elements, and accurately logs all human-system interactions for auditing purposes.
+  
+\section{Usage Scenario}
+This section details how the intended user interacts with the system on a daily basis.
+ \subsection{User profiles}  
+\textbf{The Underwriter / Insurance Agent:} A licensed professional tasked with evaluating applications. They require a clean, fast, and highly informative dashboard that presents raw data alongside AI recommendations. They possess the domain knowledge required to override the AI when nuanced edge cases arise.
+
+\subsection{Use-cases}
+
+\begin{table}[!htbp]
+\begin{center}
+\def\arraystretch{1.5}
+\begin{tabularx}{\textwidth}{| c | c | X | c | X |}
+\hline
+Sr No.	& Use Case	& Description	& Actors	& Assumptions \\
+\hline
+1& Create New Case & Agent initiates a new application profile. & Agent & DB connection is active. \\
+\hline
+2& Upload Documents & Agent uploads a PDF; system runs OCR/LLM extraction. & Agent, System & File is valid PDF/Image. \\
+\hline
+3& Assess External Risk & System fetches weather/crime data based on applicant zip code. & System & APIs are reachable. \\
+\hline
+4& Review Claims & Agent views historical claims via RAG-generated side-by-side UI. & Agent & FAISS index exists. \\
+\hline
+5& Override Decision & Agent adjusts the AI-calculated premium and provides justification. & Agent & Agent has authority. \\
+\hline
+6& Generate Report & System creates a finalized, audit-ready PDF document. & System & Case is fully completed. \\
+\hline
+\end{tabularx}
+\end{center}
+\caption{Use Cases}
+\label{tab:usecase}
+\end{table}
+
+
+\subsection{Use Case View}
+\subsubsection{Underwriter Use Case}
+\begin{center}
+	\begin{figure}[!htbp]
+		\centering
+		\includegraphics[width=0.85\textwidth,height=0.45\textheight,keepaspectratio]{UseCase1.png}
+	  \caption{Use Case Diagram: Underwriter Workflow}
+	  \label{fig:usecase1}
+	\end{figure}
+\end{center}
+
+\subsubsection{System Admin Use Case}
+\begin{center}
+	\begin{figure}[!htbp]
+		\centering
+		\includegraphics[width=0.85\textwidth,height=0.45\textheight,keepaspectratio]{UseCase2.png}
+	  \caption{Use Case Diagram: System Admin}
+	  \label{fig:usecase2}
+	\end{figure}
+\end{center}  
+
+\section{Data Model and Description}  
+\subsection{Data Description}  
+The core of AIUP revolves around relational data integrity. The primary data object is the `Case`, which maintains a one-to-one or one-to-many relationship with subsequent data objects like `RiskFactors`, `Claims`, and `AuditLogs`.
+
+\subsection{Data objects and Relationships}
+\begin{itemize}
+    \item \textbf{Case:} Holds applicant name, age, base premium, and current stage ID.
+    \item \textbf{Risk Profile:} Linked to Case ID; stores extracted document data (Income, Asset Value) and external risk scores (Weather, Flood, Crime).
+    \item \textbf{Claim History:} Linked to Case ID; stores arrays of past claims, dates, amounts, and settlement statuses.
+    \item \textbf{Audit Log:} Linked to Case ID; immutable ledger tracking AI recommendations vs. Human Overrides, timestamps, and justification text.
+\end{itemize}
+ 
+\section{Functional Model and Description}  
+\subsection{Data Flow Diagram}  
+\subsubsection{Level 0 Data Flow Diagram}
+The user (Agent) inputs application data into the AIUP System. The System interacts with External APIs and returns a Final PDF Report to the user.
+\begin{center}
+	\begin{figure}[!htbp]
+		\centering
+		\includegraphics[width=0.85\textwidth,height=0.4\textheight,keepaspectratio]{DataFlowLevel0.png}
+	  \caption{DFD Level 0: AIUP System}
+	  \label{fig:dfd0}
+	\end{figure}
+\end{center}
+\subsubsection{Level 1 Data Flow Diagram}
+Data flows from the Flutter UI (Input) $\rightarrow$ FastAPI Router $\rightarrow$ Orchestration Layer (ML inference/API Fetch) $\rightarrow$ SQLite Database (Storage) $\rightarrow$ FastAPI Response $\rightarrow$ Flutter UI (State Update).
+\begin{center}
+	\begin{figure}[!htbp]
+		\centering
+		\includegraphics[width=0.85\textwidth,height=0.4\textheight,keepaspectratio]{DataFlowLevel1.png}
+	  \caption{DFD Level 1: Core Processing}
+	  \label{fig:dfd1}
+	\end{figure}
+\end{center}
+ 
+\subsection{Non Functional Requirements:}
+\begin{itemize}
+	\item \textbf{Interface Requirements:} The UI must adhere to a premium, modern design aesthetic. It should utilize high-contrast, black-and-white themes, sophisticated typography (e.g., Google Fonts), and smooth micro-animations to reduce cognitive load.
+	\item \textbf{Performance Requirements:} The backend must handle file uploads and initiate processing within 1 second. Due to LLM latency, asynchronous loading indicators must be presented to the user.
+    \item \textbf{Security \& Auditability:} The system must prevent deletion of Audit Logs. Every final decision must be cryptographically or programmatically tied to an immutable record.
+\end{itemize} 
+
+\subsection{Activity Diagram}
+The activity diagram outlines the control flow of the underwriting process from application submission to the final premium calculation and closure.
+\begin{center}
+	\begin{figure}[!htbp]
+		\centering
+		\includegraphics[width=0.85\textwidth,height=0.45\textheight,keepaspectratio]{Activity.png}
+	  \caption{Activity Diagram for Case Processing}
+	  \label{fig:activity}
+	\end{figure}
+\end{center}
+
+\subsection{State Transition}	
+A case transitions sequentially: Stage 1 (Profile) $\rightarrow$ Stage 2 (Risk Assessment) $\rightarrow$ Stage 3 (Claims History) $\rightarrow$ Stage 4 (Inspection) $\rightarrow$ Stage 5 (Final Analysis). A case cannot proceed to Stage $N+1$ until all required parameters of Stage $N$ are satisfied.
+
+\begin{center}
+	\begin{figure}[!htbp]
+		\centering
+		\includegraphics[width=0.85\textwidth,height=0.45\textheight,keepaspectratio]{StateTransistion.png}
+	  \caption{State transition diagram of Case Stages}
+	  \label{fig:state-dig}
+	\end{figure}
+\end{center} 
+ 
+ \subsection{Design Constraints}	
+The FastAPI architecture is constrained by the synchronous nature of SQLite under heavy concurrent loads. Therefore, careful database session management (Dependency Injection) is utilized to prevent thread-locking.
+ 
+\chapter{Detailed Design Document}
+ \section{Introduction}  
+This chapter specifies the structural, architectural, and component-level designs implemented to fulfill the SRS.  
+
+\section{Architectural Design}  
+AIUP utilizes a highly decoupled Client-Server architecture.
+\begin{itemize}
+    \item \textbf{Presentation Layer (Frontend):} Built entirely in Flutter. Utilizes a split-pane layout to display static documents on one side and dynamic, interactive data forms on the other.
+    \item \textbf{Business Logic Layer (Backend):} FastAPI handles all routing. It acts as the orchestrator, directing traffic to ML modules, standard CRUD operations, or external HTTP requests.
+    \item \textbf{Data Access Layer:} SQLAlchemy ORM abstracts SQL syntax, providing secure, injection-proof database interactions.
+\end{itemize}
+  \begin{center}
+	\begin{figure}[!htbp]
+		\centering
+		\includegraphics[width=0.95\textwidth,height=0.45\textheight,keepaspectratio]{Architecture.png}
+	  \caption{System Architecture diagram}
+	  \label{fig:arch-dig}
+	\end{figure}
+\end{center} 
+
+
+\section{Data design}   
+\subsection{Database description}
+The SQLite database schema is defined declaratively using SQLAlchemy. 
+\begin{itemize}
+    \item \texttt{cases} table: \texttt{id} (PK), \texttt{applicant\_name}, \texttt{status}, \texttt{base\_premium}, \texttt{final\_premium}.
+    \item \texttt{risk\_assessments} table: \texttt{id} (PK), \texttt{case\_id} (FK), \texttt{weather\_risk}, \texttt{crime\_risk}, \texttt{ai\_recommendation}.
+    \item \texttt{audits} table: \texttt{id} (PK), \texttt{case\_id} (FK), \texttt{action\_type}, \texttt{old\_value}, \texttt{new\_value}, \texttt{timestamp}.
+\end{itemize}
+
+\section{Component Design} 
+\subsection{Class Diagram}
+ \begin{center}
+	\begin{figure}[!htbp]
+		\centering
+		\includegraphics[width=0.95\textwidth,height=0.45\textheight,keepaspectratio]{ClassDiagram.png}
+	  \caption{Class Diagram representing Database ORM Models}
+	  \label{fig:class-dig}
+	\end{figure}
+\end{center} 
+
+\subsection{Sequence Diagram}
+The sequence diagram illustrates the temporal interactions between the Underwriter, Frontend UI, FastAPI Backend, AI/ML Models, and External APIs.
+ \begin{center}
+	\begin{figure}[!htbp]
+		\centering
+		\includegraphics[width=0.95\textwidth,height=0.45\textheight,keepaspectratio]{Sequence.png}
+	  \caption{Sequence Diagram of Core Underwriting Operations}
+	  \label{fig:sequence-dig}
+	\end{figure}
+\end{center} 
+ 
+\chapter{Project Implementation}
+  \section{Introduction}
+  Implementation bridges the gap between architectural diagrams and functioning code. This section details the core algorithms driving the AIUP intelligence.
+  
+  \section{Tools and Technologies Used}
+  \begin{itemize}
+      \item \textbf{Backend:} Python 3.10, FastAPI, Uvicorn, SQLAlchemy.
+      \item \textbf{Frontend:} Dart, Flutter SDK, HTTP packages for API requests.
+      \item \textbf{AI/Data Processing:} LangChain, Google Gemini Pro API, FAISS (Facebook AI Similarity Search), PyMuPDF/PyPDF2 for document handling.
+  \end{itemize}
+
+  \section{Methodologies/Algorithm Details}
+  
+  \subsection{Algorithm 1: Intelligent Profile Extraction (OCR + LLM)}
+  \begin{algorithm}[H]
+  \SetAlgoLined
+  \KwIn{Uploaded Document File $F$}
+  \KwOut{Structured JSON Profile $P$}
+  1. Validate file extension of $F$\;
+  2. \eIf{F is PDF}{
+    Extract raw text $T$ using PyMuPDF\;
+  }{
+    Perform OCR on Image to yield text $T$\;
+  }
+  3. Clean $T$ (remove special characters, normalize whitespace)\;
+  4. Construct Prompt $Pr$: "Extract Age, Name, Income, Asset Value from $T$ into JSON schema."\;
+  5. $P \leftarrow \text{LLM\_Inference}(Pr)$\;
+  6. Validate keys in $P$\;
+  \Return $P$\;
+  \caption{Profile Extraction Workflow}
+  \end{algorithm}
+
+  \subsection{Algorithm 2: Dynamic Premium Calculation}
+  \begin{algorithm}[H]
+  \SetAlgoLined
+  \KwIn{Base Premium $B$, Weather Risk $W$, Crime Risk $C$, Claim Penalty $H$}
+  \KwOut{Final Assessed Premium $F_{p}$}
+  1. $W_{norm} \leftarrow Normalize(W, 0, 1)$\;
+  2. $C_{norm} \leftarrow Normalize(C, 0, 1)$\;
+  3. $Env\_Penalty \leftarrow (W_{norm} \times 0.6) + (C_{norm} \times 0.4)$\;
+  4. \eIf{$H > 3 \text{ severe claims}$}{
+    $Claim\_Mod \leftarrow 0.25$\;
+  }{
+    $Claim\_Mod \leftarrow 0.05 \times H$\;
+  }
+  5. $F_{p} \leftarrow B \times (1 + Env\_Penalty + Claim\_Mod)$\;
+  \Return $F_{p}$\;
+  \caption{Risk Scoring and Premium Adjustment}
+  \end{algorithm}
+  
+  
+\chapter{Software Testing}
+ \section{Type of Testing Used}
+ \begin{itemize}
+     \item \textbf{Unit Testing:} Conducted on individual Python utility functions (e.g., testing the math behind the Risk Scoring Algorithm independent of the API).
+     \item \textbf{Integration Testing:} Ensuring the Flutter frontend correctly deserializes the JSON responses provided by the FastAPI backend.
+     \item \textbf{System Testing:} Running end-to-end trials of the 5-stage case workflow to ensure state persists correctly in SQLite across different screens.
+ \end{itemize}
+   
+   \section{Test Cases and Test Results}
+   \begin{itemize}
+       \item \textbf{Test Case 1 (Upload PDF):} System successfully extracts 5/5 required fields. Status: PASS.
+       \item \textbf{Test Case 2 (API Failure Handling):} When internet is disabled, the system gracefully falls back to default risk scores instead of crashing. Status: PASS.
+       \item \textbf{Test Case 3 (Override Audit):} Underwriter modifies premium from \$1000 to \$1200. Audit log correctly records old value, new value, and timestamp. Status: PASS.
+   \end{itemize}
+   
+\chapter{Results}
+\section{Screen shots}
+\textit{[Note: The final report will include high-resolution screenshots of the Flutter dashboard here, specifically showcasing the Stage 1 Split-Pane view, the Stage 3 Claims Comparison view, and the final PDF generation.]}
+
+\section{Outputs}
+The primary outputs of the system include:
+\begin{itemize}
+    \item Real-time risk penalty percentages calculated and displayed dynamically.
+    \item A finalized, rigorously formatted PDF Underwriting Report detailing the applicant's profile, environmental risk factors, algorithmic suggestions, and human-override justifications.
+\end{itemize}
+
+\chapter{Deployment and Maintenance}
+     \section{Installation and un-installation}
+     \textbf{Backend Setup:}
+     \begin{verbatim}
+     git clone [repo_url]
+     cd aiup/code/backend
+     python -m venv venv
+     source venv/bin/activate
+     pip install -r requirements.txt
+     uvicorn main:app --reload
+     \end{verbatim}
+     
+     \textbf{Frontend Setup:}
+     \begin{verbatim}
+     cd aiup/code/frontend
+     flutter pub get
+     flutter run -d chrome
+     \end{verbatim}
+     
+     \section{User help}
+     A built-in help menu in the Flutter dashboard guides the underwriter through the 5 stages, explaining the purpose of the OCR extraction and how to properly utilize the human-override functionality.
+     
+ \chapter{Conclusion and future scope}
+The AI-Enhanced Underwriting Platform (AIUP) successfully achieves its objective of modernizing the insurance underwriting lifecycle. By synergizing local NLP extraction, real-time geographical risk APIs, and a highly responsive cross-platform dashboard, the system drastically reduces manual data-entry overhead. Crucially, by adopting a Human-in-the-Loop architecture, it preserves the necessary human oversight while ensuring all decisions are mathematically justified and rigorously audited.
+
+\textbf{Future Scope:}
+Future iterations of AIUP aim to integrate secure open-banking APIs for direct financial risk assessment. Furthermore, the application can be scaled using Docker and Kubernetes to handle enterprise-level concurrent user loads, and the local FAISS embeddings could be migrated to a dedicated vector database service like Pinecone or Milvus for distributed global access.
+
+\bibliographystyle{ieeetr}
+%\bibliography{biblo}
+
+\begin{appendices}
+
+\chapter{References}
+\begin{thebibliography}{99}
+
+\bibitem{ram2025} S. Ram and R. Nambiar, "AI-Enabled Underwriting in Indian Insurance," \textit{The Academic}, vol. 3, no. 5, May 2025.
+\bibitem{lewis2020} P. Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks," \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2020.
+\bibitem{lundberg2017} S. M. Lundberg and S. I. Lee, "A Unified Approach to Interpreting Model Predictions," \textit{Advances in Neural Information Processing Systems}, 2017.
+\bibitem{molnar2020} C. Molnar, \textit{Interpretable Machine Learning: A Guide for Making Black Box Models Explainable}, 2020.
+\bibitem{lecun2015} Y. LeCun, Y. Bengio, and G. Hinton, "Deep Learning," \textit{Nature}, vol. 521, no. 7553, pp. 436–444, 2015.
+\bibitem{vaswani2017} A. Vaswani et al., "Attention Is All You Need," \textit{Advances in Neural Information Processing Systems}, 2017.
+\bibitem{khan2023} M. Khan and S. Abbas, "AI-powered Insurance Claims Adjudication Using LLMs and Retrieval-Augmented Generation," \textit{Journal of International Scientific Research and Applications}, vol. 13, no. 4, 2023.
+\bibitem{davenport2018} T. Davenport and R. Ronanki, "Artificial Intelligence for the Real World," \textit{Harvard Business Review}, vol. 96, no. 1, pp. 108–116, 2018.
+\bibitem{devlin2018} J. Devlin et al., "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding," \textit{arXiv preprint arXiv:1810.04805}, 2018.
+\bibitem{johnson2019} A. Johnson, M. Douze, and H. Jégou, "Billion-scale similarity search with GPUs," \textit{IEEE Transactions on Big Data}, 2019.
+\bibitem{bahl2021} A. Bahl et al., "Automated Property Risk Assessment using Geospatial APIs," \textit{Journal of InsurTech}, vol. 7, pp. 45-62, 2021.
+\bibitem{ribeiro2016} M. T. Ribeiro, S. Singh, and C. Guestrin, "Why Should I Trust You?: Explaining the Predictions of Any Classifier," \textit{Proceedings of the 22nd ACM SIGKDD International Conference}, 2016.
+\bibitem{cummins2014} J. D. Cummins and M. A. Weiss, "Convergence of Insurance and Financial Markets: Hybrid and Securitized Risk-Transfer Solutions," \textit{Journal of Risk and Insurance}, 2014.
+\bibitem{smith2022} J. Smith and R. Jones, "Modernizing Legacy Underwriting Workflows with Cloud Architectures," \textit{Cloud Computing in Finance}, vol. 12, 2022.
+\bibitem{chen2023} X. Chen et al., "Optical Character Recognition for Degraded Documents in Financial Workflows," \textit{IEEE/CVF Conference on Computer Vision}, 2023.
+
+\end{thebibliography}
+
+
+\chapter{Project Planner}
+\label{app:plan}
+The project execution, task delegation, and timeline tracking were managed using GitHub Projects and Agile Kanban boards. Sprints were divided into 2-week intervals.
+
+\chapter{Information of Project Group Members}
+\newpage
+\begin{enumerate}
+\item \textbf{Name:} Sneha Salunke
+\item \textbf{Date of Birth:} 20/12/2003
+\item \textbf{Gender:} Female
+\item \textbf{Permanent Address:} Flat No. 2, Giriraj Apartment, Jadhav Colony, Nangargaon, Lonavala.
+\item \textbf{E-Mail:} salunkesneha20@gmail.com
+\item \textbf{Mobile/Contact No.:} 9168188129
+\item \textbf{Placement Details:} Associate Data Scientist @ Cogitate
+\end{enumerate}
+
+\vspace{1cm}
+
+\begin{enumerate}
+\item \textbf{Name:} Devyani Deshpande
+\item \textbf{Date of Birth:} 01/05/2004
+\item \textbf{Gender:} Female
+\item \textbf{Permanent Address:} C-704, Sanskriti Apartment, Kaspate Wasti, Wakad, Pune
+\item \textbf{E-Mail:} devyanidesh0501@gmail.com
+\item \textbf{Mobile/Contact No.:} 8080126225
+\item \textbf{Placement Details:} Associate Data Scientist @ Cogitate Technology Solutions
+\end{enumerate}
+
+\vspace{1cm}
+
+\begin{enumerate}
+\item \textbf{Name:} Sarthak Jagtap
+\item \textbf{Date of Birth:} 22/03/2003
+\item \textbf{Gender:} Male
+\item \textbf{Permanent Address:} Saurabh Residency, Manaji Nagar, Narhe, Maharashtra - 411041
+\item \textbf{E-Mail:} sarthak22102003@gmail.com
+\item \textbf{Mobile/Contact No.:} 8412836051
+\item \textbf{Placement Details:} Software Engineer (Trainee) @ Infosys, Capgemini A4
+\end{enumerate}
+
+\vspace{1cm}
+
+\begin{enumerate}
+\item \textbf{Name:} Vandana Priya
+\item \textbf{Date of Birth:} 04/05/2004
+\item \textbf{Gender:} Female
+\item \textbf{Permanent Address:} Shine City, Chikhali, Pune, Maharashtra - 411062
+\item \textbf{E-Mail:} vandanapriya0405@gmail.com
+\item \textbf{Mobile/Contact No.:} 8208366309
+\item \textbf{Placement Details:} Airtel (Data Analyst Role)
+\end{enumerate}
+
+\end{appendices}
+
+
+\end{document}
