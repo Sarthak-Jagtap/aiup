@@ -25,7 +25,8 @@ FLOOD_HISTORY = {
 
 class ExternalDataService:
     def __init__(self):
-        self.weather_api_key = os.getenv("OPENWEATHER_API_KEY", "REMOVED")
+        # self.weather_api_key = os.getenv("OPENWEATHER_API_KEY", "REMOVED")
+        self.weather_api_key = os.getenv("OPENWEATHER_API_KEY","")
 
     def get_weather_data(self, city: str) -> dict:
         """Fetch weather data from OpenWeatherMap or use simulated data if no key."""
