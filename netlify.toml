@@ -1,7 +1,10 @@
 [build]
   base = "code/frontend"
-  command = "flutter build web --release --dart-define=IS_PRODUCTION=true --dart-define=API_BASE_URL=$API_BASE_URL"
+  command = "git clone https://github.com/flutter/flutter.git -b stable --depth 1 $HOME/flutter && export PATH=\"$HOME/flutter/bin:$PATH\" && flutter config --enable-web && flutter pub get && flutter build web --release --dart-define=IS_PRODUCTION=true --dart-define=API_BASE_URL=$API_BASE_URL"
   publish = "build/web"
+
+[build.environment]
+  API_BASE_URL = "https://aiup.onrender.com"
 
 [[redirects]]
   from = "/*"

@@ -70,14 +70,20 @@ directory automatically.
 Set Netlify environment variable:
 
 ```text
-API_BASE_URL=https://your-backend.onrender.com
+API_BASE_URL=https://aiup.onrender.com
 ```
 
-If Netlify cannot find `flutter`, build locally:
+The Netlify build installs Flutter first, then runs:
+
+```text
+flutter build web --release --dart-define=IS_PRODUCTION=true --dart-define=API_BASE_URL=$API_BASE_URL
+```
+
+If Netlify build time becomes too slow, build locally instead:
 
 ```bash
 cd code/frontend
-flutter build web --release --dart-define=IS_PRODUCTION=true --dart-define=API_BASE_URL=https://your-backend.onrender.com
+flutter build web --release --dart-define=IS_PRODUCTION=true --dart-define=API_BASE_URL=https://aiup.onrender.com
 ```
 
 Then manually deploy `code/frontend/build/web`.
