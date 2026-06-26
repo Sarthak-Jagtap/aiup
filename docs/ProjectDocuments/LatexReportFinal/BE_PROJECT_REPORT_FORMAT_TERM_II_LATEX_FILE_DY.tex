@@ -1,0 +1,1428 @@
+%This is a very basic  BE PROJECT PRELIMINARY template.
+
+%#############################################
+%#########Author :  PROJECT###########
+%#########AI and DS ENGINEERING############
+
+
+\documentclass[oneside,a4paper,12pt]{report}
+%\usepackage{showframe}
+%\hoffset = 8.9436619718309859154929577464789pt
+%\voffset = 13.028169014084507042253521126761pt
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhead{}
+\renewcommand{\headrulewidth}{0pt}
+\footskip = 0.625in
+\cfoot{}
+\rfoot{}
+
+\usepackage[]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows,shapes,snakes,automata,backgrounds,petri}
+
+\usepackage{tabularx}
+
+\usepackage[nottoc,notlot,notlof,numbib]{tocbibind}
+\usepackage[titletoc]{appendix}
+\usepackage{titletoc}
+\renewcommand{\appendixname}{Annexure}
+\renewcommand{\bibname}{References}
+
+\setcounter{secnumdepth}{5}
+
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{multirow}
+
+\usepackage[ruled,vlined]{algorithm2e}
+
+\begin{document}
+
+\setlength{\parindent}{0mm}
+\begin{center}
+{\bfseries SAVITRIBAI PHULE PUNE UNIVERSITY \\}
+  \vspace*{1\baselineskip}
+{\bfseries A  PROJECT REPORT ON \\}
+  \vspace*{2\baselineskip}
+{\bfseries \fontsize{16}{12} \selectfont  Smart Underwriting System using Predictive AI and Document Intelligence for Property Insurance \\ \vspace*{2\baselineskip}}
+{\fontsize{12}{12} \selectfont SUBMITTED TOWARDS THE
+ \\PARTIAL FULFILLMENT OF THE REQUIREMENTS OF \\
+
+\vspace*{2\baselineskip}}
+{\bfseries \fontsize{14}{12} \selectfont BACHELOR OF ENGINEERING (Artificial Intelligence and Data Science
+Engineering) \\
+\vspace*{1\baselineskip}} 
+{\bfseries \fontsize{14}{12} \selectfont BY \\ 
+\vspace*{1\baselineskip}} 
+
+\begin{tabular}{l l}
+Sneha Salunke      & Exam No: B400241107 \\
+Devyani Despande   & Exam No: B400240962 \\
+Sarthak Jagtap     & Exam No: B400241088 \\
+Vandana Priya      & Exam No: B400241125 \\
+\end{tabular}
+
+\vspace*{2\baselineskip}
+{\bfseries \fontsize{14}{12} \selectfont Under The Guidance of \\  
+\vspace*{2\baselineskip} 
+Dr. Vanita Kshirsagar\\
+\vspace*{4\baselineskip} 
+\includegraphics[width=100pt]{DPU_DYP_Logo.png} \\
+\vspace*{2\baselineskip} 
+\bfseries \fontsize{14}{12} \selectfont Department of Artificial Intelligence and Data Science Engineering \\
+\vspace*{2\baselineskip} 
+DR.D.Y.PATIL INSTITUTE OF TECHNOLOGY  \\
+PIMPRI, PUNE \\
+A.Y 2025-2026
+
+\end{center}
+
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+  \includegraphics[width=90pt]{DPU_DYP_Logo.png}\\[4pt]
+  {\bfseries\fontsize{14}{16}\selectfont DR.D.Y.PATIL INSTITUTE OF TECHNOLOGY}\\[-1pt]
+  {\bfseries\fontsize{12}{14}\selectfont Department of AI and DS Engineering}\\[8pt]
+  {\bfseries\fontsize{16}{18}\selectfont CERTIFICATE}\\[8pt]
+\end{center}
+
+\begin{center}
+\parbox{0.9\textwidth}{\centering
+This is to certify that the Project Entitled\\[3pt]
+{\bfseries\fontsize{14}{16}\selectfont Smart Underwriting System using Predictive
+AI and Document Intelligence for Property Insurance}\\[4pt]
+Submitted by
+}
+\end{center}
+
+\vspace{4pt}   % REDUCED SPACE AFTER SUBMITTED BY
+
+\begin{center}
+\begin{tabular}{@{} l @{\qquad} l @{}}
+Sneha Salunke      & Exam No: B400241107 \\
+Devyani Despande   & Exam No: B400240962 \\
+Sarthak Jagtap     & Exam No: B400241088 \\
+Vandana Priya      & Exam No: B400241125 \\
+\end{tabular}
+\end{center}
+
+\vspace{6pt}
+
+\noindent
+is a bonafide work carried out by Students under the supervision of Prof. S. M. Kamthe and it
+is submitted towards the partial fulfillment of the requirement of Bachelor of Engineering (Artificial Intelligence and Data Science Engineering).\\[6pt]
+
+% ---- INTERNAL GUIDE + HOD WITH REDUCED SIGN SPACE ----
+\begin{center}
+\setlength{\tabcolsep}{18pt}
+\begin{tabular}{c c}
+\rule{0pt}{12mm} & \rule{0pt}{12mm} \\ % REDUCED SIGN SPACE
+\textbf{Dr. Vanita Kshirsagar} & \textbf{Dr. Dhanraj Dhotre} \\
+Internal Guide & H.O.D \\
+Dept. of AI and DS & Dept. of AI and DS \\
+\end{tabular}
+\end{center}
+
+% ---- PRINCIPAL WITH REDUCED SIGN SPACE ----
+\vspace{6pt}
+\begin{center}
+\rule{0pt}{12mm} % REDUCED SIGN SPACE
+{\bfseries Prof. Nitin Sherje}\\
+Principal\\
+DIT, Pimpri
+\end{center}
+
+\vspace{10pt}
+
+% ---- BOTTOM TWO SIGNATURE LABELS ----
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+  \centering
+  \rule{0pt}{12mm}\\ % REDUCED SIGN SPACE
+  Signature of Project Co-ordinator
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+  \centering
+  \rule{0pt}{12mm}\\ % REDUCED SIGN SPACE
+  Signature of External Examiner
+\end{minipage}
+
+
+
+\newpage
+\begin{center}
+\textbf{PROJECT APPROVAL SHEET}
+\end{center}
+\begin{center}
+ A Project Title
+ \end{center} \\
+\begin{center}
+Smart Underwriting System using Predictive
+AI and Document Intelligence for Property
+Insurance
+\end{center}\\
+\begin{center}
+Is successfully completed by 
+\begin{center}
+\begin{tabular}{@{} l @{\qquad} l @{}}
+Sneha Salunke      & Exam No: B400241107 \\
+Devyani Despande   & Exam No: B400240962 \\
+Sarthak Jagtap     & Exam No: B400241088 \\
+Vandana Priya      & Exam No: B400241125 \\
+\end{tabular}
+\end{center}
+ at
+ \end{center} 
+ \begin{center}
+ DEPARTMENT OF ARTIFICIAL INTELLIGENCE AND DATA SCIENCE 
+ \end{center}
+ \begin{center}
+ Dr.D.Y.PATIL INSTITUTE OF TECHNOLOGY
+ \end{center}
+ \begin{center}
+ SAVITRIBAI PHULE PUNE UNIVERSITY,PUNE
+ \end{center}
+ 
+ \begin{center}
+ ACADEMIC YEAR 2025-2026
+ \end{center}
+ 
+ \vspace*{1\baselineskip}}
+ \begin{tabular}{c c }
+ \rule{0pt}{18mm} & \rule{0pt}{18mm} \\
+Dr. Vanita Kshirsagar &  \hspace{50 mm} Dr. Dhanraj Dhotre \\								
+Internal Guide   &  \hspace{50 mm} H.O.D \\
+Dept. of AI and DS  &	\hspace{50 mm}Dept. of AI and DS  \\
+\end{tabular}
+\newpage
+
+%\pictcertificate{TITLE OF BE PROJECT}{Student Name}{Exam Seat No}{Guide Name}
+%\setcounter{page}{0}
+%\frontmatter
+%\cfoot{Dr.D.Y.Patil Institute of Technology, Department of Computer Engineering 2023-24}
+%\rfoot{\thepage}
+\pagenumbering{arabic}
+%\pictack{BE PROJECT TITLE}{Guide Name}
+
+		
+{  \newpage {\bfseries \fontsize{14}{12} \selectfont \centerline{Abstract}  
+\vspace*{2\baselineskip}} \setlength{\parindent}{11mm} }
+{ \setlength{\parindent}{0mm} }
+The traditional property insurance underwriting process is characterized by manual, slow, and subjective risk assessment, relying heavily on reviewing extensive documents and cross-referencing external data. This leads to delayed quotes, high operational costs, and inconsistencies in premium pricing. The project, AI-Driven Risk Analysis and Premium Recommendation for Property Insurance Underwriting, aims to digitally transform this process using advanced Artificial Intelligence and Machine Learning techniques.
+
+The primary objective is to develop a comprehensive system that automates the evaluation of property risk, calculates precise premium ranges, and provides transparent decision support to human underwriters. The system’s outcome is an immediate, data-driven recommendation on whether to approve, reject, or adjust an insurance application, along with an Explainability (XAI) summary of the contributing factors (e.g., flood zone, claims history). Innovation lies in the integration of a Retrieval-Augmented Generation (RAG) system for intelligent document extraction (NLP) and a multi-stage Machine Learning pipeline that combines classification (for risk scoring) and regression (for premium estimation). This approach significantly reduces the underwriting cycle from days to minutes, offering the crucial business outcome of faster quote generation, improved consistency, and better risk selection for insurers, particularly within the Indian insurance market context focusing on disaster-prone regions like Mumbai and Chennai.
+
+{  \newpage {\bfseries \fontsize{14}{12} \selectfont \centerline{Acknowledgments}  
+\vspace*{2\baselineskip}} \setlength{\parindent}{11mm} }
+{ \setlength{\parindent}{0mm} }
+\textit{It gives us great pleasure in presenting the preliminary project report on {\bfseries \fontsize{12}{12} \selectfont `Smart Underwriting System using Predictive
+AI and Document Intelligence for Property
+Insurance'}.}
+\vspace*{1.5\baselineskip}
+
+ \textit{We would like to take this opportunity to thank our internal guide
+ \textbf{Dr. Vanita Kshirsagar} for giving us all the help and guidance we needed. We are
+ really grateful to him for his kind support. His valuable suggestions were very helpful.} \vspace*{1.5\baselineskip}
+
+ \textit{We are also grateful to \textbf{Dr. Dhanraj Dhotre}, Head of AI and DS
+ Engineering Department, Dr. D. Y. Patil Institute of Technology for his indispensable
+ support and suggestions.}
+\vspace*{1.5\baselineskip}
+\\
+\begin{tabular}{p{8.2cm}c}
+&Sneha Salunke\\
+&Devyani Deshpande\\
+&Sarthak Jagtap\\
+&Vandana Priya\\
+&(B.E. AI and DS Engg.)
+%}
+\end{tabular}
+
+
+% \maketitle
+\tableofcontents
+\listoffigures 
+\listoftables
+
+
+
+\mainmatter
+
+
+
+  %\titleformat{\chapter}[display]
+{\fontsize{16}{15}\filcenter}
+{\vspace*{\fill}
+% \bfseries\LARGE\MakeUppercase{\chaptertitlename}~\thechapter} {1pc}
+{\bfseries\LARGE\MakeUppercase}
+%[\thispagestyle{empty}\vspace*{\fill}\newpage]
+
+
+
+
+
+
+
+\setlength{\parindent}{11mm}
+\chapter{Synopsis}
+
+\section{Project Title}
+Smart Underwriting System using Predictive
+AI and Document Intelligence for Property
+Insurance
+
+\section{ Project Option }
+Internal Project
+
+\section{Internal Guide}
+Dr. Vanita Kshirsagar
+
+\section{ Sponsorship and External Guide} 
+No external sponsorship
+
+\section{Technical Keywords (As per ACM Keywords)}
+\begin{enumerate}
+	\item I. Computing Methodologies  
+	\begin{enumerate}
+		\item I.2 Artificial Intelligence  
+		\begin{enumerate}
+			\item I.2.6 Learning: Machine Learning, Regression, Classification
+            \item I.2.7 Natural Language Processing: Document Understanding, RAG (Retrieval-Augmented Generation)
+			\begin{enumerate}
+				\item  Knowledge acquisition  
+                                \item  Machine learning  
+                                \item  RAG
+                                \item Document Intelligence
+            \end{enumerate}
+        \end{enumerate}
+    \end{enumerate}
+    \item J. Computer Applications
+    \begin{enumerate}
+        \item J.1 Administrative Data Processing
+        \item J.1.4 Financial: Insurance, Underwriting, Risk Assessment 
+	\end{enumerate}
+\end{enumerate}
+
+
+\section{Problem Statement}
+\label{sec:problem}
+The traditional property insurance underwriting process is manual, time-consuming, and prone to human bias, requiring underwriters to review complex, unstructured documents and cross-reference multiple external data sources (e.g., flood zones, crime rates) to determine risk and set premiums. This inefficient process results in delayed customer quotes and high operational overhead for insurance companies.
+
+\section{Abstract}
+The traditional property insurance underwriting process is slow, manual, and subjective, relying on document reviews and external data checks that cause delays, high costs, and inconsistent pricing. The AI-Driven Risk Analysis and Premium Recommendation project aims to transform this through AI and Machine Learning. It will automate property risk evaluation, generate precise premium ranges, and provide transparent, explainable recommendations (approve/reject/adjust) for underwriters. Using a Retrieval-Augmented Generation (RAG) system for intelligent document extraction and a multi-stage ML pipeline for risk scoring and premium estimation, the system reduces underwriting time from days to minutes. This ensures faster quotes, consistent pricing, and improved risk selection—especially relevant for India’s disaster-prone markets like Mumbai and Chennai.
+
+\section{Goals and Objectives}
+\begin{itemize}
+	\item Reduce the time taken for risk evaluation from days to minutes using a consistent, data-driven approach.
+	\item Accurately estimate the appropriate premium range based on the predicted risk and asset value.
+	\item Offer underwriters transparent reasoning for the AI's recommendations.
+	\item Develop a Document Intelligence Layer (RAG) to automate the extraction of key property details from unstructured documents.
+	\item Design and train a Machine Learning model (Random Forest/XGBoost) to predict a categorical Risk Score (Low, Medium, High).
+\end{itemize}
+
+	
+\section{Relevant mathematics associated with the Project}
+\label{sec:math}
+System Description:
+\begin{itemize} 
+\item Input: Property proposal documents (unstructured text/PDFs), structured historical claims data, external API data (flood zone score, crime rate).
+\item Output: Risk Category (Low/Medium/High), Premium Range (e.g., ₹45,000 – ₹55,000), AI Submission Summary (Text), Explainability Factors (Feature Importance).  
+\item Identify data structures, classes, divide and conquer strategies: The problem is divided into three sequential steps: 1) Data Ingestion & Enrichment (RAG/API Calls), 2) Risk Scoring (Classification), and 3) Premium Calculation (Regression).  
+\item Functional relations: $RiskScore = f_1(\text{LocationRisk, PropertyRisk, ClaimsRisk})$; $PremiumRange = f_2(\text{RiskScore, PropertyValue})$.
+\item Mathematical formulation:
+\begin{enumerate}
+    \item Risk Scoring (Classification): $C = \arg\max_{k} P(Y=k | \mathbf{X}, \Theta)$, utilizing XGBoost for mapping features $\mathbf{X}$ to a discrete risk class $C \in \{\text{Low, Medium, High}\}$.
+
+    \item Premium Calculation (Regression): The premium $(P)$ is derived from the predicted expected loss $(\hat{L})$. $P = S \times \text{Rate} \times \text{LoadingFactor}$, where $S$ is the Sum Insured and $\text{Rate}$ is related to the predicted claim probability.
+\end{enumerate}
+\item Success Conditions: Model accuracy (AUC/F1-Score) for Risk Scoring $> 0.85$. Premium prediction Mean Absolute Error (MAE) $< 10\%$. End-to-end quote generation time $< 60$ seconds.	
+\end{itemize}
+
+
+\section{Names of Conferences / Journals where papers can be published}
+\begin{itemize}
+\item  IEEE International Conference on Data Mining (ICDM)  
+\item  ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD)  
+\item  IEEE Transactions on Knowledge and Data Engineering (TKDE)
+\item  Journal of Risk and Insurance
+\end{itemize}
+
+
+\section{Review of Conference/Journal Papers supporting Project idea}
+\label{sec:survey}
+\begin{enumerate}
+    \item Ensemble Methods for Risk (XGBoost): Studies confirm that ensemble methods provide superior accuracy for predicting categorical risk outcomes compared to traditional statistical models.
+
+    \item NLP for Document Parsing (RAG): Papers detail RAG applications for extracting structured data from unstructured policy documents, utilizing vector embeddings and cosine similarity to overcome rule-based parsing limits.
+
+    \item Explainable AI (XAI): Research emphasizes the necessity of XAI (using SHAP/LIME) in regulated industries like insurance for compliance and building underwriter trust in system recommendations.
+
+    \item Geospatial Feature Engineering: Studies validate the high impact of integrating real-time geospatial data (flood maps, crime rate) via APIs as crucial input features for risk models.
+
+    \item Claim Prediction: Analysis of time-series data and past claim behavior provides essential features for predicting expected claim probability, which directly influences the premium calculation.
+\end{enumerate}
+\section{Plan of Project Execution}
+
+The execution of the project follows an incremental development approach divided into four major phases, ensuring systematic progress from design to deployment.
+
+\subsection*{Phase 1: Research, Requirement Analysis, and System Design (Month 1–2)}
+\begin{itemize}
+    \item Conduct literature review on Predictive AI, RAG, and underwriting automation.
+    \item Finalize functional and non-functional requirements.
+    \item Prepare SRS, use cases, and data schema.
+    \item Design system architecture and dashboard wireframes.
+\end{itemize}
+
+\subsection*{Phase 2: Data Pipeline, RAG Layer, and API Integration (Month 2–4)}
+\begin{itemize}
+    \item Develop data ingestion pipeline for structured and unstructured inputs.
+    \item Implement OCR and text extraction.
+    \item Build RAG-based document intelligence using embeddings.
+    \item Integrate external APIs (flood, crime, weather, credit risk).
+\end{itemize}
+
+\subsection*{Phase 3: ML Model Development and Explainability (Month 4–7)}
+\begin{itemize}
+    \item Train ML models for risk scoring and premium prediction.
+    \item Perform model validation and tuning.
+    \item Add SHAP/LIME-based explainability.
+    \item Implement rule-based overrides and risk category generation.
+\end{itemize}
+
+\subsection*{Phase 4: Integration, Dashboard Development, and Testing (Month 6–9)}
+\begin{itemize}
+    \item Integrate ML engine, RAG module, and external APIs.
+    \item Develop underwriter dashboard with case review and explainability.
+    \item Conduct unit testing, integration testing, and UAT.
+\end{itemize}
+
+\subsection*{Phase 5: Deployment and Documentation (Month 9–12)}
+\begin{itemize}
+    \item Deploy the prototype in a cloud or local environment.
+    \item Perform final system validation.
+    \item Prepare complete documentation and finalize project report.
+\end{itemize}
+
+\noindent The detailed month-wise activity plan and timeline chart are included in \textbf{Annexure D}.
+
+
+
+\chapter{Technical Keywords}
+\section{Area of Project}
+AI in Finance/Insurance, Machine Learning for Risk Modeling, Natural Language Processing (RAG), Decision Support Systems.
+
+\section{Technical Keywords}
+\begin{enumerate}
+	\item I. Computing Methodologies  
+	\begin{enumerate}
+		\item I.2 Artificial Intelligence  
+		\begin{enumerate}
+			\item I.2.6 Learning: Machine Learning, Regression, Classification
+            \item I.2.7 Natural Language Processing: Document Understanding, RAG (Retrieval-Augmented Generation)
+			\begin{enumerate}
+				\item  Knowledge acquisition  
+                                \item  Machine learning  
+                                \item  RAG
+                                \item Document Intelligence
+            \end{enumerate}
+        \end{enumerate}
+    \end{enumerate}
+    \item J. Computer Applications
+    \begin{enumerate}
+        \item J.1 Administrative Data Processing
+        \item J.1.4 Financial: Insurance, Underwriting, Risk Assessment 
+	\end{enumerate}
+\end{enumerate}
+
+			
+\chapter{Introduction}
+\section{Project Idea}
+The project aims to construct an end-to-end AI-Driven Underwriting System for property insurance. This system integrates RAG to read and extract data from policy documents, external APIs to enrich risk features (e.g., flood zones), and a two-stage Machine Learning pipeline to generate a consistent risk score and a precise premium recommendation. The core idea is to transform a complex, days-long manual process into an automated, minute-long, and transparent digital workflow, providing underwriters with powerful decision support.
+
+
+
+\section{Motivation of the Project} 
+The primary motivation stems from the inherent inefficiencies and risks in the current manual underwriting process:
+\begin{itemize}
+    \item Bottlenecks and Delays: Manual review of large documents and external data slows down quote generation, leading to poor customer experience.
+
+    \item Subjectivity and Bias: Human estimation of risk introduces inconsistencies across underwriters and potential bias in pricing.
+
+    \item Operational Cost: Manual data gathering and review constitute a significant operational expenditure. By leveraging AI, the project seeks to establish a competitive advantage for insurers through faster, more consistent, and more profitable risk selection.
+\end{itemize}
+
+\section{Literature Survey}
+\begin{itemize}
+    \item Recent studies highlight the shift toward data-driven underwriting, with ensemble models such as XGBoost consistently outperforming traditional methods in risk classification and premium prediction due to their accuracy and stability.
+
+    \item The integration of Retrieval-Augmented Generation (RAG) enhances document intelligence by using vector embeddings and similarity search to extract key insights from unstructured underwriting documents, overcoming the limits of rule-based text parsers.
+
+    \item Explainable AI (XAI), using methods like SHAP and LIME, is critical for regulatory compliance and building underwriter trust, offering transparent insights into model decisions (e.g., the impact of flood zones or claims history).
+
+    \item Underlying these technologies are mathematical foundations—linear algebra for embeddings, probability theory for claim prediction, and optimization for model training.
+
+    \item In the Indian context, integrating geospatial and disaster-risk data (notably for Mumbai and Chennai) further strengthens underwriting accuracy, supporting faster, more consistent, and explainable decision-making.
+\end{itemize}
+
+
+\chapter{Problem Definition and Scope}
+
+\section{Problem Statement}
+Traditional insurance underwriting is a slow, manual, and error-prone process that requires underwriters to analyze large volumes of structured and unstructured data. The lack of automation leads to delayed quote generation, inconsistent risk assessments, operational inefficiencies, and difficulties in integrating real-time external risk information. These limitations affect underwriting quality across all insurance types, including property, health, life, auto, liability, and specialty insurance.
+
+The proposed system aims to address these challenges by building an AI-driven underwriting platform that automates risk evaluation, predicts premium ranges, analyzes documents using RAG-based intelligence, and provides explainable decision outputs for underwriters.
+
+\section{Goals and Objectives}
+The primary objective of this project is to develop an intelligent underwriting decision-support system. The key goals include:
+
+\begin{itemize}
+    \item Automating risk analysis using predictive Machine Learning models.
+    \item Estimating premium ranges based on historical patterns and risk indicators.
+    \item Implementing a RAG-based document intelligence module for extracting insights from policies, proposals, and supporting documents.
+    \item Providing explainability for every generated risk score using SHAP or LIME.
+    \item Integrating real-time external APIs (e.g., flood risk, crime rate, weather data).
+    \item Creating a unified dashboard for underwriters to review cases and override predictions when necessary.
+    \item Improving overall underwriting turnaround time from days to minutes.
+\end{itemize}
+
+\section{Statement of Scope}
+The project focuses on designing and developing a prototype system for end-to-end underwriting assistance. The system includes:
+
+\begin{itemize}
+    \item Automated data ingestion for structured proposal fields and uploaded documents.
+    \item Machine learning–based risk scoring and premium prediction.
+    \item RAG-based document question-answering and summarization.
+    \item Integration of external data sources for enhanced risk profiling.
+    \item Explainability module for transparent decision-making.
+    \item Web-based dashboard for underwriters to interact with cases, view insights, and manage final decisions.
+\end{itemize}
+
+The scope is limited to underwriting decision support and does not include claim processing, customer-facing portals, or policy issuance automation.
+
+\section{Major Constraints}
+Several limitations affect the development and operation of the system:
+
+\begin{itemize}
+    \item \textbf{Data Availability:} Accuracy of ML models depends heavily on the quality and quantity of historical underwriting data.
+    \item \textbf{Third-Party API Reliability:} External data sources may introduce latency or downtime.
+    \item \textbf{Model Generalization:} Models may not perform well on rare or unique risk profiles.
+    \item \textbf{Compliance Constraints:} Different insurance sectors have varying regulatory requirements.
+    \item \textbf{Computational Cost:} RAG search, vector embeddings, and real-time ML inference require significant compute resources.
+\end{itemize}
+
+\section{Methodology of Problem Solving}
+The system adopts a modular AI-driven methodology:
+
+\begin{itemize}
+    \item Using OCR/NLP models to extract information from documents.
+    \item Applying feature engineering and ML models to generate risk scores and premium ranges.
+    \item Employing RAG pipelines for contextual query answering over policy and proposal documents.
+    \item Using external API data to strengthen risk evaluation.
+    \item Integrating explainability methods to ensure transparency.
+    \item Providing a dashboard interface to support underwriter decision-making.
+\end{itemize}
+
+\section{Expected Outcome}
+The system is expected to:
+
+\begin{itemize}
+    \item Reduce quote generation time significantly.
+    \item Standardize and improve risk assessment accuracy.
+    \item Enhance underwriting consistency across teams.
+    \item Provide deep insights through document intelligence.
+    \item Improve customer experience by ensuring faster decisions.
+    \item Reduce operational costs associated with manual evaluation.
+\end{itemize}
+
+\section{Applications}
+The solution can be applied across multiple insurance sectors:
+
+\begin{itemize}
+    \item \textbf{Property Insurance:} Automated hazard and structural risk analysis.
+    \item \textbf{Health/Life Insurance:} Risk factor identification from medical and demographic profiles.
+    \item \textbf{Auto Insurance:} Scoring based on driving history, vehicle characteristics, and telematics data.
+    \item \textbf{Liability Insurance:} Business exposure and claims trend assessment.
+    \item \textbf{Specialty Insurance:} Customized risk modeling for unique or high-value assets.
+\end{itemize}
+
+\section{Hardware Resources Required}
+\begin{itemize}
+    \item Multi-core CPU (2.5 GHz or above)
+    \item Minimum 8 GB RAM
+    \item 500 GB storage
+    \item Optional GPU for accelerating model inference and training
+\end{itemize}
+
+\section{Software Resources Required}
+\begin{itemize}
+    \item Python for backend and ML development
+    \item PyTorch/TensorFlow for ML model training
+    \item HuggingFace Transformers for embeddings and RAG
+    \item PostgreSQL/MongoDB for structured storage
+    \item Vector database (e.g., ChromaDB/LanceDB)
+    \item React for dashboard frontend
+    \item Docker for deployment and environment management
+\end{itemize}
+
+
+% *****************************************************************************************
+
+\chapter{Project Plan}
+
+\section{Project Estimates}
+The Smart Underwriting System follows an iterative and incremental development model with planned phases for design, data engineering, machine learning, integration, and validation. This section provides reconciled estimates for time, effort, and required resources.
+
+\subsection{Reconciled Estimates}
+
+\subsubsection*{Cost Estimate}
+The major cost components include:
+\begin{itemize}
+    \item \textbf{Compute and Cloud Services:} GPU/CPU hours for model training, vector database hosting, and backend API deployment.
+    \item \textbf{Licensing and Tooling:} Optional advanced OCR/licensed NLP services and monitoring tools.
+    \item \textbf{Human Resources:} Developer efforts across ML, RAG, backend, and frontend.
+    \item \textbf{Storage and Backup:} Persistent storage for documents, embeddings, and audit logs.
+\end{itemize}
+
+\subsubsection*{Time Estimates}
+The project spans a 12–month academic cycle. Table~\ref{tab:time_est} provides an overview of the high-level time estimates.
+
+\begin{table}[h!]
+\centering
+\caption{High-Level Time Estimates}
+\label{tab:time_est}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Activity} & \textbf{Start (Month)} & \textbf{Duration (Months)} \\ \hline
+Project Design \& Requirement Analysis & M1 & 2 \\ \hline
+Data Pipeline, RAG \& API Integration & M2 & 3 \\ \hline
+ML Model Development and XAI & M4 & 4 \\ \hline
+Integration \& Dashboard Development & M6 & 3 \\ \hline
+Testing, Deployment \& Documentation & M9 & 4 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Project Resources}
+
+\subsubsection{Human Resources}
+\begin{itemize}
+    \item 4 Team Members: ML Engineer, NLP/RAG Engineer, Backend/API Developer, and Frontend Developer.
+    \item Project Guide/Supervisor.
+    \item Optional domain expert support for underwriting validation.
+\end{itemize}
+
+\subsubsection{Hardware \& Software Resources}
+\begin{itemize}
+    \item Development machines with multi-core CPU, 8–16 GB RAM, optional GPU.
+    \item Cloud hosting for APIs, vector DB, and deployment.
+    \item Software stack: Python, PyTorch/TensorFlow, HuggingFace Transformers, Tesseract OCR, PostgreSQL/MongoDB, LanceDB/ChromaDB, ReactJS, Docker, GitHub/GitLab.
+\end{itemize}
+
+\section{Risk Management w.r.t. NP-Hard Analysis}
+The underwriting problem involves multi-criteria risk scoring, document similarity matching, external API dependencies, and optimization tasks. Some subtasks—such as optimal matching across high-dimensional embeddings—can exhibit NP-hard behaviour. The system therefore relies on heuristics, batching, and approximations.
+
+\subsection*{Key Risk Categories}
+\begin{itemize}
+    \item \textbf{Algorithmic Complexity:} Large-scale embedding search and multi-factor optimization may become computationally expensive.
+    \item \textbf{Data Risks:} Poor or biased historical data affecting ML accuracy.
+    \item \textbf{Integration Risks:} Compatibility issues between RAG, ML engine, and API services.
+    \item \textbf{Operational Risks:} External API downtime or vector DB latency.
+\end{itemize}
+
+\subsection{Risk Identification and Mitigation Table}
+
+\begin{table}[h!]
+\centering
+\caption{Risk Identification and Mitigation Strategies}
+\label{tab:risk_table}
+\begin{tabular}{|c|p{4cm}|c|c|p{4cm}|}
+\hline
+\textbf{ID} & \textbf{Risk} & \textbf{Probability} & \textbf{Impact} & \textbf{Mitigation} \\ \hline
+R1 & Semantic matching complexity (slow/expensive) & Medium & Very High & Precompute embeddings, use FAISS/IVF indexing, limit candidate search \\ \hline
+R2 & Poor data quality / bias & Medium & High & Data cleaning, augmentation, bias evaluation, manual underwriter review \\ \hline
+R3 & External API downtime (flood/crime/weather) & Low & High & Introduce API caching, fallback heuristics, redundant API sources \\ \hline
+R4 & Integration failures between modules & Medium & High & Contract-based API design, mock testing, incremental integration \\ \hline
+R5 & Scope creep and feature overload & Medium & Medium & Strict milestone review, prioritization of MVP core modules \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Risk Probability and Impact Definitions}
+\begin{itemize}
+    \item \textbf{Probability:} High (>75\%), Medium (26–75\%), Low (<25\%).
+    \item \textbf{Impact:} Very High (critical system failure), High (major delays), Medium (minor delays), Low (minimal impact).
+\end{itemize}
+
+\section{Risk Identification}
+Risks are identified through:
+\begin{itemize}
+    \item Requirement analysis and SRS verification,
+    \item Early technical feasibility spikes for RAG and ML modules,
+    \item Weekly/bi-weekly progress reviews with the project guide,
+    \item Continuous integration/testing cycles.
+\end{itemize}
+
+Typical risks include:
+\begin{itemize}
+    \item \textbf{Time Risk:} ML tuning and RAG optimization may take longer than expected.
+    \item \textbf{Quality Risk:} Poor-quality documents may reduce extraction accuracy.
+    \item \textbf{Resource Risk:} Limited compute power may slow experiments.
+\end{itemize}
+
+\section{Project Schedule}
+
+\subsection{Project Task Set}
+\begin{enumerate}
+    \item \textbf{Task 1: Planning \& Design} — Literature review, SRS, architecture.
+    \item \textbf{Task 2: Data Pipeline} — OCR, ingestion, preprocessing.
+    \item \textbf{Task 3: RAG Document Intelligence} — Embedding generation, vector DB indexing, RAG QA.
+    \item \textbf{Task 4: ML Models} — Risk scoring, premium prediction, explainability.
+    \item \textbf{Task 5: Backend / API Development} — REST endpoints, model serving, audit logging.
+    \item \textbf{Task 6: Dashboard/UI} — Underwriter dashboard and visualization components.
+    \item \textbf{Task 7: Testing \& Deployment} — Unit tests, integration tests, UAT, final deployment.
+\end{enumerate}
+
+\subsection{Task Network}
+\begin{itemize}
+    \item Architecture \(\rightarrow\) Data Pipeline \(\rightarrow\) RAG + ML (parallel) \(\rightarrow\) Backend Integration \(\rightarrow\) Dashboard \(\rightarrow\) Testing.
+    \item Frontend can begin using mocked APIs while backend stabilizes.
+\end{itemize}
+
+\subsection{Timeline Chart}
+Below is the visual Gantt chart representing the project schedule.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=\textwidth]{image.png}
+    \caption{Gantt Chart Representing Project Timeline}
+    \label{fig:gantt_chart}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\caption{Month-wise Timeline Overview}
+\label{tab:month_tl}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Months} & \textbf{Core Activities} & \textbf{Notes} \\ \hline
+M1--M2 & Design, SRS, Dataset Collection & Planning and research \\ \hline
+M2--M4 & Data Pipeline, OCR, RAG Prototype & Ingestion + embeddings \\ \hline
+M4--M7 & ML Model Training, XAI Integration & Iterative refinement \\ \hline
+M6--M9 & API Development, Dashboard UI & Integration and UI implementation \\ \hline
+M9--M12 & Testing, Deployment, Documentation & UAT, tuning, finalization \\ \hline
+\end{tabular}
+\end{table}
+
+\section{Team Organization}
+
+\subsection{Team Structure}
+\begin{itemize}
+    \item \textbf{System Architect / Team Lead:} Overall integration and architecture.
+    \item \textbf{ML Engineer:} Risk scoring and premium prediction models.
+    \item \textbf{NLP / RAG Engineer:} OCR, embeddings, RAG intelligence.
+    \item \textbf{Backend/API Developer:} Model serving, logging, authentication.
+    \item \textbf{Frontend Developer:} Dashboard UI/UX and visualizations.
+    \item \textbf{Project Guide:} Technical direction and review.
+\end{itemize}
+
+\subsection{Management Reporting and Communication}
+\begin{itemize}
+    \item Weekly review meetings with the project guide.
+    \item Milestone-based reporting after each phase.
+    \item GitHub/GitLab for version control and issue tracking.
+    \item Shared documentation space (Google Drive/Notion).
+\end{itemize}
+
+% *********************************************************************************************
+\chapter{Software Requirement Specification}
+
+\section{Introduction}
+
+\subsection{Purpose and Scope of Document}
+This Software Requirements Specification (SRS) defines the functional and non-functional requirements for the Smart AI-Based Underwriting System.  
+The system automates risk analysis, processes uploaded documents using OCR and RAG pipelines, integrates external APIs, and generates risk scores, premium suggestions, and explainability reports for underwriters.
+
+This document outlines:
+\begin{itemize}
+    \item Functional behaviour of the system
+    \item Usage scenarios and actor interactions
+    \item Data description and object relationships
+    \item System flow, processing logic, state transitions
+    \item Constraints and non-functional requirements
+\end{itemize}
+
+\subsection{Overview of Responsibilities of Developer}
+Developers are responsible for:
+\begin{itemize}
+    \item Designing end-to-end architecture for ingestion, RAG processing, ML prediction and explainability
+    \item Implementing secure and scalable backend APIs
+    \item Building the ML engine for risk scoring and premium prediction
+    \item Integrating external data sources (flood, crime, weather, credit)
+    \item Creating an underwriter dashboard for results and case management
+    \item Ensuring system reliability, testing, deployment and documentation
+\end{itemize}
+
+% -------------------------------------------------------------
+\section{Usage Scenario}
+
+\subsection{User Profiles}
+\begin{itemize}
+    \item \textbf{Underwriter:} Main user who uploads policy documents, views extracted information, risk score, premium suggestion, and explanation.
+    \item \textbf{System Admin:} Manages API keys, system logs, and configuration parameters.
+\end{itemize}
+
+\subsection{Use-Cases}
+Key system use-cases include:
+\begin{itemize}
+    \item Create new policy case
+    \item Upload supporting documents
+    \item Trigger RAG analysis
+    \item View extracted data and external API data
+    \item View risk score and premium prediction
+    \item Override premium (optional)
+    \item View explainability report
+    \item Administrator: manage API keys, view logs
+\end{itemize}
+
+\subsection{Use Case View}
+
+\subsubsection*{Use Case Diagram – Underwriter}
+Figure below represents how the underwriter interacts with the system for creating cases, uploading documents, triggering RAG analysis, and reviewing predictions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.375\textwidth]{UseCase1.png}
+\caption{Use Case Diagram – Underwriter Processes}
+\end{figure}
+
+\subsubsection*{Use Case Diagram – System Administrator}
+This diagram shows the administrator responsibilities such as managing API keys and monitoring system logs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{UseCase2.png}
+\caption{Use Case Diagram – System Administration}
+\end{figure}
+
+% -------------------------------------------------------------
+\section{Data Model and Description}
+
+\subsection{Data Description}
+The system handles structured and unstructured data:
+\begin{itemize}
+    \item Policy documents (PDF, scanned images)
+    \item Extracted text (OCR output)
+    \item Structured features (location, property type, coverage details)
+    \item External data (flood risk, crime score, weather data)
+    \item ML outputs (risk score, premium range, SHAP explanation)
+    \item Case metadata (status, timestamps, user actions)
+\end{itemize}
+
+\subsection{Data Objects and Relationships}
+The Class Diagram models the main system entities such as Case, Document, MLModel, APIService, and RAGEngine.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{ClassDiagram.png}
+\caption{Class Diagram of Core System Entities}
+\end{figure}
+
+% -------------------------------------------------------------
+\section{Functional Model and Description}
+
+\subsection{Data Flow Diagram}
+
+\subsubsection*{DFD Level 0}
+This diagram presents the high-level data movement between the underwriter, AI underwriting engine, and database.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.825\textwidth]{DataFlowLevel0.png}
+\caption{DFD Level 0 – High Level System Flow}
+\end{figure}
+
+\subsubsection*{DFD Level 1}
+This provides a detailed breakdown of data ingestion, OCR, RAG processing, external API fetching, ML prediction, and dashboard flow.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{DataFlowLevel1.png}
+\caption{DFD Level 1 – Detailed Processing Flow}
+\end{figure}
+
+% -------------------------------------------------------------
+\subsection{Activity Diagram}
+The activity diagram shows the workflow beginning from policy upload to OCR, feature creation, prediction and review.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.325\textwidth]{Activity.png}
+\caption{Activity Diagram for the Underwriting Workflow}
+\end{figure}
+
+% -------------------------------------------------------------
+\subsection{Non-Functional Requirements}
+\begin{itemize}
+    \item \textbf{Performance:} RAG + ML prediction must respond within 3–5 seconds for typical document sizes.
+    \item \textbf{Scalability:} System should support parallel processing of multiple underwriting cases.
+    \item \textbf{Security:} Sensitive policyholder data must be encrypted at rest and in transit.
+    \item \textbf{Reliability:} System should achieve 99\% uptime with fallback for external API failures.
+    \item \textbf{Usability:} Dashboard should be intuitive and require minimal training.
+    \item \textbf{Maintainability:} Modular architecture for easy updates of ML models and API connectors.
+\end{itemize}
+
+% -------------------------------------------------------------
+\subsection{State Diagram}
+The state transition diagram shows how a case moves from creation to processing, review, approval or decline.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{StateTransistion.png}
+\caption{State Transition Diagram for Case Lifecycle}
+\end{figure}
+
+% -------------------------------------------------------------
+\subsection{Design Constraints}
+\begin{itemize}
+    \item Dependence on external APIs for risk-related data
+    \item GPU-based training may be limited due to hardware availability
+    \item OCR accuracy varies based on quality of uploaded documents
+    \item Regulatory compliance requires secure handling of personal data
+\end{itemize}
+
+
+% *********************************************************************************************
+% ---------------------------
+% CHAPTER 7 -> CHAPTER 15
+% Paste this after Chapter 6 in your main .tex file
+% ---------------------------
+
+\chapter{Detailed Design Document}
+
+\section{Introduction}
+This chapter presents the detailed design of the Smart AI-Based Underwriting System. It gives the architecture, detailed data design, component design and other artifacts necessary for implementation. The design aims for modularity, scalability, secure data handling, and maintainability.
+
+\section{Architectural Design}
+The system follows a modular, service-oriented architecture. Major logical subsystems are:
+\begin{itemize}
+    \item \textbf{Data Ingestion \& Preprocessing} -- document upload, OCR, cleaning.
+    \item \textbf{Document Intelligence (RAG)} -- embeddings, vector search, summarization.
+    \item \textbf{External API Aggregator} -- flood risk, crime, weather, third-party enrichment.
+    \item \textbf{Feature Engineering} -- combine all signals into model-ready features.
+    \item \textbf{ML Prediction Engine} -- risk scoring and premium prediction models.
+    \item \textbf{Explainability Engine} -- SHAP/LIME computation and explanation packaging.
+    \item \textbf{Backend API Layer} -- REST APIs for dashboard, case operations and admin.
+    \item \textbf{Underwriter Dashboard} -- web UI for case review, overrides and reporting.
+    \item \textbf{Persistence Layer} -- relational database for cases, documents and prediction logs; vector DB for embeddings.
+\end{itemize}
+
+\subsection{Block Diagram (System Architecture)}
+Below is the block-level architecture illustrating module boundaries and data flows.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Architecture.png}
+    \caption{Block Diagram: System Architecture}
+    \label{fig:arch}
+\end{figure}
+
+\subsection{Deployment Diagram}
+\textit{Note: A deployment diagram is planned for the production handover document. For the prototype, deployment will use Docker containers with the following services: web frontend, backend API, ML inference service, vector DB, and PostgreSQL.}
+
+\section{Data Design}
+
+\subsection{Entity-Relationship Model}
+\textit{(ER diagram is not included as a separate image in this version. The main entities and relationships are described in the Database Description subsection below.)}
+
+\subsection{Internal Software Data Structure}
+Internal data structures (in-memory) include:
+
+\begin{itemize}
+    \item \textbf{OCRResult}:
+    \begin{verbatim}
+    {
+      "doc_id": "...",
+      "text": "...",
+      "blocks": [
+         {"text": "...", "bbox": [...], "confidence": 0.98}, ...
+      ]
+    }
+    \end{verbatim}
+
+    \item \textbf{EmbeddingVector}:
+    \begin{verbatim}
+    {
+      "doc_id": "...",
+      "chunk_id": 3,
+      "vector": [0.0012, -0.45, ...],  % float array
+      "metadata": {"case_id": "..."}
+    }
+    \end{verbatim}
+
+    \item \textbf{FeatureDict} (JSON-like):
+    \begin{verbatim}
+    {
+      "case_id": "...",
+      "location": "Pune",
+      "year_built": 2010,
+      "flood_score": 0.42,
+      "crime_score": 0.31,
+      "sum_insured": 2500000
+    }
+    \end{verbatim}
+
+    \item \textbf{InferenceInputTensor}: normalized numeric tensor sent to model.
+\end{itemize}
+
+\subsection{Global Data Structure}
+Global or shared data items:
+
+\begin{itemize}
+    \item \textbf{Case} (persistent): case\_id, user\_id, status, created\_at, updated\_at.
+    \item \textbf{User} and \textbf{Roles} table for permissions (Underwriter, Admin).
+    \item \textbf{SystemConfig}: holds API keys, model versions, and vector DB endpoints.
+\end{itemize}
+
+\subsection{Temporary Data Structure}
+Transient structures used during processing:
+
+\begin{itemize}
+    \item OCR buffers (images \(\rightarrow\) text)
+    \item Temporary chunked texts for RAG retrieval
+    \item Cached API responses for rate-limited third-party services
+    \item Inference cache (to avoid repeated inference for the same inputs)
+\end{itemize}
+
+\subsection{Database Description}
+The system uses a relational database (PostgreSQL) for core metadata and a vector DB (Chroma/LanceDB/FAISS) for embeddings.
+
+\subsubsection*{Tables}
+\begin{itemize}
+    \item \textbf{cases} (case\_id PK, policyholder, property\_type, created\_at, status)
+    \item \textbf{documents} (doc\_id PK, case\_id FK, filename, storage\_path, extracted\_text)
+    \item \textbf{features} (feature\_id PK, case\_id FK, json\_features)
+    \item \textbf{predictions} (pred\_id PK, case\_id FK, risk\_score, premium\_suggestion, model\_ver, explanation\_json)
+    \item \textbf{logs} (log\_id PK, user\_id, action, timestamp, details)
+\end{itemize}
+
+\subsubsection*{Design choices}
+\begin{itemize}
+    \item Use JSONB fields for semi-structured ML outputs to preserve flexibility.
+    \item Index case\_id and timestamps for fast retrieval.
+    \item Keep RAG vectors in the vector DB and store references (vector ids) in the relational DB if needed.
+\end{itemize}
+
+\section{Component Design}
+
+\subsection{Class Diagram}
+The following class-level design models the main components and their relationships.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{ClassDiagram.png}
+    \caption{Class Diagram}
+    \label{fig:class}
+\end{figure}
+
+\subsubsection*{Component Descriptions}
+\begin{itemize}
+    \item \textbf{CaseManager}: creates and updates cases, orchestrates pipeline.
+    \item \textbf{DocumentService}: stores files, triggers OCR and chunking.
+    \item \textbf{RAGService}: manages embedding generation and retrieval.
+    \item \textbf{APIService}: fetches external signals (flood, crime, weather).
+    \item \textbf{ModelService}: wraps ML inference (risk/premium models).
+    \item \textbf{ExplainabilityService}: computes SHAP and builds explanation JSON.
+    \item \textbf{DashboardService}: handles UI endpoints for underwriters.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+% CHAPTER 8: REFERENCES (IEEE style)
+% ---------------------------------------------------------------------
+
+% IEEE style numbered references
+\begin{thebibliography}{99}
+
+\bibitem{vaswani2017}
+A.~Vaswani, N.~Shazeer, N.~Parmar \emph{et~al.}, ``Attention is all you need,'' \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2017.
+
+\bibitem{lundberg2017}
+S.~M. Lundberg and S.-I.~Lee, ``A unified approach to interpreting model predictions,'' in \emph{Proceedings of the 31st International Conference on Neural Information Processing Systems (NIPS)}, 2017, pp. 4768--4777.
+
+\bibitem{lewis2020rag}
+P.~Lewis, E.~Perez, A.~P. Khandelwal, et al., ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' \emph{arXiv preprint arXiv:2005.11401}, 2020.
+
+\bibitem{molnar2020}
+C.~Molnar, \emph{Interpretable Machine Learning}, Lulu.com, 2020.
+
+\bibitem{davenport2018}
+T.~H. Davenport and R.~Ronanki, ``Artificial intelligence for the real world,'' \emph{Harvard Business Review}, vol. 96, no. 1, pp. 108--116, 2018.
+
+\bibitem{lecun2015}
+Y.~LeCun, Y.~Bengio, and G.~Hinton, ``Deep learning,'' \emph{Nature}, vol. 521, pp. 436--444, 2015.
+
+\bibitem{faiss2017}
+A.~Johnson, M.~Douze, and H.~J{\'e}gou, ``Billion-scale similarity search with GPUs,'' \emph{IEEE Transactions on Big Data}, 2019.
+
+\bibitem{shap2017}
+Lundberg, S.M., and Lee, S.-I., ``A unified approach to interpreting model predictions,'' \emph{NIPS}, 2017.
+
+\end{thebibliography}
+
+% ============================================================
+% ANNEXURE A – ADDITIONAL REFERENCES
+% ============================================================
+
+\chapter*{Annexure A: Additional References}
+\addcontentsline{toc}{chapter}{Annexure A: Additional References}
+
+Below are additional resources, documentation links, and technical references consulted during the development of the Smart Underwriting System. These references support the implementation of OCR, RAG, machine learning, vector search and database management components.
+
+\begin{itemize}
+    \item Tesseract OCR Documentation, “Tesseract 5.0 User Guide,” 2023.
+    \item HuggingFace Transformers, “Model Documentation \& Tutorials,” 2024.
+    \item FAISS Library, “Facebook AI Similarity Search,” 2024.
+    \item PostgreSQL Global Development Group, “PostgreSQL 15 Documentation,” 2023.
+    \item IBM Research, “Building Retrieval-Augmented Generation Applications,” 2024.
+\end{itemize}
+
+
+% ============================================================
+% ANNEXURE B – LAB ASSIGNMENTS: ALGORITHMIC DESIGN
+% ============================================================
+
+\chapter*{Annexure B: Laboratory Assignments on Project Analysis of Algorithmic Design}
+\addcontentsline{toc}{chapter}{Annexure B: Laboratory Assignments on Project Analysis of Algorithmic Design}
+
+\section*{Overview}
+This annexure documents algorithmic complexity and analysis performed in Term-I for the Smart Underwriting System.
+
+\section*{Algorithmic Components and Complexity Analysis}
+
+\subsection*{OCR and Document Preprocessing}
+OCR complexity is $O(P)$ where $P$ = number of pixels.  
+Tokenization and chunking operate in $O(T)$ where $T$ = number of tokens.
+
+\subsection*{Embedding Generation}
+Transformer inference complexity: $O(L \cdot d)$ where  
+\begin{itemize}
+    \item $L$ = sequence length  
+    \item $d$ = hidden dimension  
+\end{itemize}
+
+\subsection*{Vector Search (RAG Retrieval)}
+Naive search: $O(ND)$  
+ANN Search (FAISS IVF/HNSW): approx. $O(\log N)$
+
+\subsection*{ML Inference}
+GBDT inference cost: $O(M \cdot h)$  
+NN inference cost proportional to weight matrix size.
+
+\section*{Overall Pipeline Complexity}
+Pipeline includes OCR → Embedding → ANN Search → ML inference.  
+Optimized latency < 5 seconds.
+
+\section*{Pseudo-code}
+\begin{verbatim}
+function process_case(case_id, files):
+    for f in files:
+        text = OCR(f)
+        chunks = chunk_text(text)
+        embeddings = encode_chunks(chunks)
+        store_embeddings(case_id, embeddings)
+    ext_data = fetch_external_apis(case_id)
+    features = build_features(case_id, ext_data)
+    candidates = vector_search(embeddings, k=20)
+    context = aggregate_context(candidates)
+    pred = model.predict(features + context)
+    explanation = compute_shap(pred, features)
+    save_prediction(case_id, pred, explanation)
+\end{verbatim}
+
+\section*{Testing}
+\begin{itemize}
+    \item Unit tests for OCR quality  
+    \item RAG pipeline integration tests  
+    \item Model validation (AUC, RMSE, MAE)  
+\end{itemize}
+
+
+% ============================================================
+% ANNEXURE C – QUALITY AND RELIABILITY TESTING
+% ============================================================
+
+\chapter*{Annexure C: Laboratory Assignments on Project Quality and Reliability}
+\addcontentsline{toc}{chapter}{Annexure C: Laboratory Assignments on Project Quality and Reliability}
+
+\section*{Testing Strategy}
+\begin{itemize}
+    \item Unit Testing  
+    \item Integration Testing  
+    \item System Testing  
+    \item Load and Stress Testing  
+    \item Regression Testing  
+\end{itemize}
+
+\section*{Quality Metrics}
+Accuracy, AUC, MAE/RMSE, latency, availability.
+
+\section*{Reliability Techniques}
+\begin{itemize}
+    \item Graceful degradation  
+    \item Retry with backoff  
+    \item Circuit-breaker for APIs  
+    \item Logging \& monitoring  
+\end{itemize}
+
+
+% ============================================================
+% ANNEXURE D – PROJECT PLANNER
+% ============================================================
+\chapter*{Annexure D: Project Planner}
+\addcontentsline{toc}{chapter}{Annexure D: Project Planner}
+
+\section*{11.1 Project Planner}
+
+Using Planner or similar project management tools.
+
+\textbf{• Planner Objective:}  
+The Project Planner translates the overall time estimates from Chapter 5 into a detailed, month-by-month schedule of activities and sub-activities.  
+This plan is essential for monitoring progress, resource allocation, and identifying critical dependencies.
+
+\textbf{• Planner Tool:}  
+The detailed plan is generated using a project management tool (e.g., Microsoft Project, Asana, Jira, or a custom Gantt chart).  
+These tools help visualize task concurrency, dependencies, and the overall critical path.
+
+\textbf{• Timeline Reference:}  
+The official project schedule spans from Month 1 (M1) of \textbf{2025} to Month 12 (M12) of \textbf{2026}.
+
+% --------------------------------------------------------
+\section*{11.1.1 Project Timeline Summary}
+
+The planner organizes the work into four major phases as scheduled:
+
+\begin{table}[H]
+\centering
+\caption*{Project Timeline Summary}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Phase} & \textbf{Start} & \textbf{End} \\ \hline
+Design \& Planning & M1 (2025) & M4 (2025) \\ \hline
+Development & M4 (2025) & M8 (2026) \\ \hline
+Testing \& Deployment & M6 (2025) & M12 (2026) \\ \hline
+Finalization & M1 (2025) & M12 (2026) \\ \hline
+\end{tabular}
+\end{table}
+
+% --------------------------------------------------------
+\section*{11.1.2 Core Activities}
+
+\textbf{• Literature Review, Architecture Design, UI/UX, Database Schema}  
+(M1–M4)
+
+\textbf{• Frontend, Backend, Database Implementation, API Integration}  
+(M4–M8)
+
+\textbf{• Unit/Integration Testing, End-to-End Testing, Bug Fixing}  
+(M6–M12)
+
+\textbf{• Continuous Report Writing and Final Optimization}  
+(M1–M12)
+
+% --------------------------------------------------------
+\subsection*{Detailed Activity Flow}
+
+The planner ensures concurrent activities are managed effectively:
+
+\textbf{• Concurrency:}  
+Frontend Development (M4–M6) runs in parallel with late planning and early testing phases.
+
+\textbf{• Critical Path:}  
+The critical path flows through:
+\begin{itemize}
+    \item Backend Development (M6–M7)
+    \item Database Implementation (M7–M8)
+    \item API Development and Integration (M8–M9)
+\end{itemize}
+These phases are crucial because the RAG engine, ML pipeline, and dashboard depend on this core infrastructure.
+
+\subsection*{11.1.2.0.1 Note}
+The detailed schedule, typically presented as a Gantt chart, is referenced as \textbf{Annexure C} in the project documentation.
+
+
+% ============================================================
+% ANNEXURE E – REVIEWERS' COMMENTS
+% ============================================================
+\chapter*{Annexure E: Reviewers Comments of Paper Submitted}
+\addcontentsline{toc}{chapter}{Annexure E: Reviewers Comments of Paper Submitted}
+
+\section*{1. Paper Title:}
+\textbf{........................................................................................................}
+
+\section*{2. Name of the Conference/Journal where paper submitted:}
+\textbf{........................................................................................................}
+
+\section*{3. Paper accepted/rejected:}
+\textbf{........................................................................................................}
+
+\section*{4. Review comments by reviewer:}
+\begin{itemize}
+    \item ........................................................................................................
+    \item ........................................................................................................
+    \item ........................................................................................................
+\end{itemize}
+
+\section*{5. Corrective actions if any:}
+\begin{itemize}
+    \item ........................................................................................................
+    \item ........................................................................................................
+    \item ........................................................................................................
+\end{itemize}
+
+% ============================================================
+% ANNEXURE F – PLAGIARISM REPORT
+% ============================================================
+\chapter*{Annexure F: Plagiarism Report}
+\addcontentsline{toc}{chapter}{Annexure F: Plagiarism Report}
+
+\section*{Plagiarism Report}
+
+The following figure represents the official plagiarism check summary generated using the institute-approved plagiarism detection tool.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth, height=0.45\textheight]{plagReport.png} % Replace with actual file if needed
+    \caption{Official Plagiarism Check Summary}
+    \label{fig:plagiarism_report}
+\end{figure}
+
+% ============================================================
+% ANNEXURE G – TERM-II LAB ASSIGNMENTS
+% ============================================================
+
+\chapter*{Annexure G: Term-II Project Laboratory Assignments}
+\addcontentsline{toc}{chapter}{Annexure G: Term-II Project Laboratory Assignments}
+
+\section*{Term-II Project Laboratory Assignments}
+
+\begin{enumerate}
+    \item Review of design and necessary corrective actions taking into consideration the feedback report of Term-I assessment, and other competitions/conferences participated like IIT, Central Universities, University Conferences or equivalent centers of excellence etc.
+
+    \item Project workstation selection, installations along with setup and installation report preparations.
+
+    \item Programming of the project functions, interfaces and GUI (if any) as per 1st Term term-work submission using corrective actions recommended in Term-I assessment of Term-work.
+
+    \item Test tool selection and testing of various test cases for the project performed and generation of various testing result charts, graphs etc., including reliability testing.
+\end{enumerate}
+
+\textbf{Additional assignments for the Entrepreneurship Project:}
+\begin{itemize}
+    \item N/A (This is a Research Project).
+\end{itemize}
+
+% ============================================================
+% ANNEXURE H – GROUP MEMBER INFORMATION
+% ============================================================
+\chapter*{Annexure H: Information of Project Group Members}
+\addcontentsline{toc}{chapter}{Annexure H: Information of Project Group Members}
+
+\section*{Information of Project Group Members}
+One page for each student.
+\newpage
+
+% --------------------------------------------------
+% STUDENT 1: Sneha Salunke
+% --------------------------------------------------
+\section*{Student Information}
+
+\begin{figure}[H]
+    \hfill
+    \includegraphics[width=0.22\textwidth]{Name1.jpeg} % Replace with actual file
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Name:} Sneha Anand Salunke
+    \item \textbf{Date of Birth:} 20/12/2003
+    \item \textbf{Gender:} Female
+    \item \textbf{Permanent Address:} Flat No. 2, Giriraj Apartment, Jadhav Colony, Nangargaon, Lonavala.
+    \item \textbf{E-Mail:} salunkesneha20@gmail.com
+    \item \textbf{Mobile/Contact No.:} 9168188129
+    \item \textbf{Placement Details:} Associate Data Scientist @ Cogitate
+    \item \textbf{Paper Published:} 1
+\end{enumerate}
+
+\newpage
+
+% --------------------------------------------------
+% STUDENT 2: Devyani Deshpande
+% --------------------------------------------------
+\section*{Student Information}
+
+\begin{figure}[H]
+    \hfill
+    \includegraphics[width=0.22\textwidth]{Name2.jpeg} % Replace with actual file
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Name:} Devyani Anand Deshpande
+    \item \textbf{Date of Birth:} 01/05/2004
+    \item \textbf{Gender:} Female
+    \item \textbf{Permanent Address:} C-704, Sanskriti Apartment, Kaspate Wasti, Wakad, Pune
+    \item \textbf{E-Mail:} devyanidesh0501@gmail.com
+    \item \textbf{Mobile/Contact No.:} 8080126225
+    \item \textbf{Placement Details:} Associate Data Scientist @ Cogitate Technology Solutions
+    \item \textbf{Paper Published:} 0
+\end{enumerate}
+
+\newpage
+
+% --------------------------------------------------
+% STUDENT 3: Sarthak Jagtap
+% --------------------------------------------------
+\section*{Student Information}
+
+\begin{figure}[H]
+    \hfill
+    \includegraphics[width=0.22\textwidth]{Name3.jpg} % Replace with actual file
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Name:} Sarthak Jagtap
+    \item \textbf{Date of Birth:} 22/03/2003
+    \item \textbf{Gender:} Male
+    \item \textbf{Permanent Address:} Saurabh Residency, Manaji Nagar, Narhe, Maharashtra – 411041
+    \item \textbf{E-Mail:} sarthak22102003@gmail.com
+    \item \textbf{Mobile/Contact No.:} 8412836051
+    \item \textbf{Placement Details:} Software Engineer (Trainee) @ Infosys, Capgemini A4
+    \item \textbf{Paper Published:} 1
+\end{enumerate}
+
+\newpage
+
+% --------------------------------------------------
+% STUDENT 4: Vandana Priya
+% --------------------------------------------------
+\section*{Student Information}
+
+\begin{figure}[H]
+    \hfill
+    \includegraphics[width=0.22\textwidth]{Name4.jpeg} % Replace with actual file
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Name:} Vandana Priya
+    \item \textbf{Date of Birth:} 04/05/2004
+    \item \textbf{Gender:} Female
+    \item \textbf{Permanent Address:} Shine City, Chikhali, Pune, Maharashtra – 411062
+    \item \textbf{E-Mail:} vandanapriya0405@gmail.com
+    \item \textbf{Mobile/Contact No.:} 8208366309
+    \item \textbf{Placement Details:} Airtel (Data Analyst Role)
+    \item \textbf{Paper Published:} 1
+\end{enumerate}
+
+\newpage
+
+
+\end{document}

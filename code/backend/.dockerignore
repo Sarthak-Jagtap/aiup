@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.env
+aiup.db
+uploads/
+ocr_output.txt
+test_*.py

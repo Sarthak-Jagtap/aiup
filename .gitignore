@@ -1,0 +1,15 @@
+# Ignore python virtual environments
+code/backend/venv/
+code/backend/__pycache__/
+*.pyc
+
+# Ignore local databases and private configuration keys
+code/backend/.env
+code/backend/aiup.db
+
+# Ignore local scratchpad files
+scratch.py
+scratch.txt
+scratch2.py
+scratch3.py
+synopsis.txt

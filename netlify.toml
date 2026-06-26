@@ -1,0 +1,9 @@
+[build]
+  base = "code/frontend"
+  command = "flutter build web --release --dart-define=IS_PRODUCTION=true --dart-define=API_BASE_URL=$API_BASE_URL"
+  publish = "build/web"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

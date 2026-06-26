@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'services/api_service.dart';
-import 'screens/dashboard/dashboard_screen.dart';
+import 'services/theme_service.dart';
+import 'screens/welcome/welcome_screen.dart';
 
 void main() {
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ApiService()),
+        ChangeNotifierProvider(create: (_) => ThemeService()),
       ],
       child: const AIUPApp(),
     ),
@@ -20,84 +22,106 @@ class AIUPApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // --- LIGHT THEME (Clean, Minimalist) ---
+    final themeService = Provider.of<ThemeService>(context);
+
+    // --- MONOCHROME LIGHT THEME ---
     final ThemeData lightTheme = ThemeData.light().copyWith(
-      scaffoldBackgroundColor: const Color(0xFFF8FAFC), // Slate 50
+      scaffoldBackgroundColor: const Color(0xFFFAFAFA), // Zinc 50 (Off-white)
       colorScheme: const ColorScheme.light(
-        primary: Color(0xFF2563EB), // Blue 600
-        secondary: Color(0xFF059669), // Emerald 600
+        primary: Colors.black, // Ink Black
+        secondary: Color(0xFF52525B), // Zinc 600 (Muted charcoal)
         surface: Colors.white,
-        error: Color(0xFFDC2626), // Red 600
+        outline: const Color(0xFF18181B), // Zinc 900 (Defined black borders)
+        error: const Color(0xFFEF4444), // Red 500
       ),
-      textTheme: GoogleFonts.interTextTheme(ThemeData.light().textTheme),
+      textTheme: GoogleFonts.spaceGroteskTextTheme(ThemeData.light().textTheme),
       appBarTheme: const AppBarTheme(
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black87,
+        backgroundColor: Color(0xFFFAFAFA),
+        foregroundColor: Colors.black,
         elevation: 0,
         centerTitle: true,
       ),
       cardTheme: CardThemeData(
         color: Colors.white,
-        elevation: 2,
-        shadowColor: Colors.black.withOpacity(0.1),
+        elevation: 4,
+        shadowColor: Colors.black.withOpacity(0.04),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: Colors.grey.shade200),
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: Color(0xFF18181B), width: 1.2),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF2563EB),
+          backgroundColor: Colors.black,
           foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          elevation: 0,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Colors.black,
+          side: const BorderSide(color: Colors.black, width: 1.5),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           elevation: 0,
         ),
       ),
     );
 
-    // --- DARK THEME (Premium Black & White) ---
+    // --- MONOCHROME DARK THEME ---
     final ThemeData darkTheme = ThemeData.dark().copyWith(
-      scaffoldBackgroundColor: const Color(0xFF0A0A0A), // Pitch Black
+      scaffoldBackgroundColor: const Color(0xFF09090B), // Zinc 950 (Pitch black)
       colorScheme: const ColorScheme.dark(
-        primary: Color(0xFF60A5FA), // Lighter Blue for contrast
-        secondary: Color(0xFF34D399), // Emerald 400
-        surface: Color(0xFF171717), // Neutral 900
-        error: Color(0xFFF87171), // Red 400
+        primary: Colors.white, // Pure white for high contrast
+        secondary: Color(0xFFA1A1AA), // Zinc 400 (Muted grey)
+        surface: Color(0xFF18181B), // Zinc 900
+        outline: Color(0xFF27272A), // Zinc 800 (Subtle borders)
+        error: Color(0xFFEF4444), // Red 500
       ),
-      textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
+      textTheme: GoogleFonts.spaceGroteskTextTheme(ThemeData.dark().textTheme),
       appBarTheme: const AppBarTheme(
-        backgroundColor: Color(0xFF0A0A0A),
+        backgroundColor: Color(0xFF09090B),
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
       ),
       cardTheme: CardThemeData(
-        color: const Color(0xFF171717),
+        color: const Color(0xFF18181B),
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: Color(0xFF333333)), // Subtle grey border
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: Color(0xFF27272A)),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.white, // Minimal white button for dark mode
-          foregroundColor: Colors.black, // Black text on white button
+          backgroundColor: Colors.white,
+          foregroundColor: Colors.black,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          elevation: 0,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: Colors.white,
+          side: const BorderSide(color: Colors.white, width: 1.5),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           elevation: 0,
         ),
       ),
     );
 
     return MaterialApp(
-      title: 'AIUP Dashboard',
+      title: 'AIUP Underwriting',
       debugShowCheckedModeBanner: false,
-      themeMode: ThemeMode.system, // Will follow system mode (light/dark)
+      themeMode: themeService.themeMode,
       theme: lightTheme,
       darkTheme: darkTheme,
-      home: const DashboardScreen(),
+      home: const WelcomeScreen(),
     );
   }
 }

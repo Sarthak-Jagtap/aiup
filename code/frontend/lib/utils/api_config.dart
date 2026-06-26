@@ -1,11 +1,18 @@
 import 'package:flutter/foundation.dart';
 
 class ApiConfig {
-  static const bool isProduction = false;
+  static const String productionBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'https://your-api.onrender.com',
+  );
+  static const bool isProduction = bool.fromEnvironment(
+    'IS_PRODUCTION',
+    defaultValue: false,
+  );
 
   static String get baseUrl {
     if (isProduction) {
-      return "https://your-api.onrender.com";
+      return productionBaseUrl;
     }
     if (kIsWeb) {
       return "http://127.0.0.1:8000";

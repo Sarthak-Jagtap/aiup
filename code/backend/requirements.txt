@@ -4,3 +4,14 @@ pydantic
 pandas
 scikit-learn
 python-multipart
+sqlalchemy
+pytesseract
+pymupdf
+Pillow
+python-dotenv
+google-generativeai
+fpdf2
+psycopg2-binary
+cloudinary
+
+
